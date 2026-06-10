@@ -9,15 +9,16 @@ import { MessageCircle } from "lucide-react"
 
 export default function AgenticLab() {
   return (
-    <div className="container py-12 md:py-24">
+    <div className="container max-w-5xl py-24 md:py-32">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="space-y-12"
       >
         <div className="text-center space-y-4">
-          <h1 className="text-4xl md:text-5xl font-bold">AI/Agentic Lab</h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Lab</p>
+          <h1 className="text-4xl md:text-5xl font-bold font-heading tracking-tight">Agentic AI Lab</h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
             Exploring the future of intelligent agents and RAG systems
           </p>
         </div>

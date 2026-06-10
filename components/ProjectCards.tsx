@@ -13,6 +13,7 @@ interface Project {
   name: string
   description: string
   longDescription?: string
+  category?: string
   deployment?: string
   liveUrl?: string
   githubUrl?: string
@@ -53,8 +54,11 @@ export function ProjectCards({ projects }: ProjectCardsProps) {
                   <ArrowUpRight className="h-4 w-4" />
                 </Button>
               </div>
+              {project.category && (
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground mb-1">{project.category}</p>
+              )}
               <CardTitle className="text-xl font-heading text-primary group-hover:text-primary transition-colors">{project.name}</CardTitle>
-              <CardDescription className="line-clamp-2">{project.description}</CardDescription>
+              <CardDescription className="line-clamp-3">{project.description}</CardDescription>
             </CardHeader>
 
             <CardContent className="flex-grow pt-0">

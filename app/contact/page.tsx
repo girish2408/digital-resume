@@ -55,16 +55,17 @@ export default function Contact() {
   }
 
   return (
-    <div className="container py-8 md:py-16">
+    <div className="container max-w-5xl py-24 md:py-32">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="space-y-12"
       >
         <div className="text-center space-y-4">
-          <h1 className="text-4xl md:text-5xl font-bold">Contact</h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Let&apos;s connect and discuss opportunities
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Contact</p>
+          <h1 className="text-4xl md:text-5xl font-bold font-heading tracking-tight">Let&apos;s Work Together</h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+            Open to senior AI engineering and solution architecture opportunities
           </p>
         </div>
 

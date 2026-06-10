@@ -1,16 +1,14 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ChevronDown, ChevronUp, Briefcase } from "lucide-react"
-import { useState } from "react"
-import { cn } from "@/lib/utils"
+import { MapPin, Calendar } from "lucide-react"
 
 interface TimelineItem {
   company: string
   role: string
   period: string
+  location?: string
   highlights: string[]
   technologies: string[]
 }
@@ -20,106 +18,83 @@ interface TimelineProps {
 }
 
 export function Timeline({ items }: TimelineProps) {
-  const [expanded, setExpanded] = useState<Record<number, boolean>>({})
-
-  const toggleExpanded = (index: number) => {
-    setExpanded((prev) => ({ ...prev, [index]: !prev[index] }))
-  }
-
   return (
-    <div className="relative max-w-3xl mx-auto px-4">
-      {/* Central Line */}
-      <div className="absolute left-0 md:left-1/2 top-4 bottom-0 w-px bg-gradient-to-b from-primary/50 via-primary/20 to-transparent md:-translate-x-1/2" />
+    <div className="relative max-w-4xl mx-auto">
+      {/* Vertical rail */}
+      <div className="absolute left-[7px] md:left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-primary/60 via-border to-transparent" />
 
-      <div className="space-y-12">
+      <div className="space-y-10">
         {items.map((item, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ delay: index * 0.1, duration: 0.5 }}
-            className={cn(
-              "relative grid gap-8 md:gap-0 md:grid-cols-2",
-              index % 2 === 0 ? "md:text-right" : "md:text-left"
-            )}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="relative pl-10 md:pl-14"
           >
-            {/* Timeline Dot */}
-            <div className="absolute left-0 md:left-1/2 top-0 w-4 h-4 rounded-full bg-background border-2 border-primary translate-x-[-7px] md:-translate-x-[7px] z-10 shadow-[0_0_10px_rgba(59,130,246,0.5)]">
-              <div className="absolute inset-0 bg-primary/20 rounded-full animate-ping" />
+            {/* Node */}
+            <div className="absolute left-0 md:left-1 top-1.5 flex h-4 w-4 items-center justify-center">
+              <span
+                className={
+                  index === 0
+                    ? "h-4 w-4 rounded-full border-2 border-primary bg-primary/20 ring-4 ring-primary/10"
+                    : "h-3 w-3 rounded-full border-2 border-muted-foreground/40 bg-background"
+                }
+              />
             </div>
 
-            {/* Content Spacer for Left/Right Alignment */}
-            <div className={cn(
-              "md:px-8",
-              index % 2 === 0 ? "md:order-1" : "md:order-2 md:col-start-2"
-            )}>
-              <div
-                className={cn(
-                  "group relative hover:cursor-pointer",
-                  index % 2 === 0 ? "items-end" : "items-start"
-                )}
-                onClick={() => toggleExpanded(index)}
-              >
-                <div className="absolute -inset-4 rounded-xl bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                <div className="relative">
-                  <h3 className="text-2xl font-bold font-heading text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/70">{item.company}</h3>
-                  <div className="flex flex-col md:block items-baseline">
-                    <span className="text-lg font-semibold text-foreground">{item.role}</span>
-                    <span className="text-sm text-muted-foreground md:ml-2 font-mono">{item.period}</span>
-                  </div>
+            <div className="rounded-2xl border border-border/60 bg-card/60 backdrop-blur-sm p-6 md:p-8 transition-colors hover:border-primary/30">
+              {/* Header */}
+              <div className="flex flex-col gap-1.5 mb-5">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h3 className="text-xl md:text-2xl font-bold font-heading tracking-tight">
+                    {item.role}
+                  </h3>
+                  {index === 0 && (
+                    <Badge className="bg-primary/10 text-primary border border-primary/20 hover:bg-primary/15">
+                      Current
+                    </Badge>
+                  )}
                 </div>
+                <p className="text-base md:text-lg font-medium text-primary">{item.company}</p>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar className="h-3.5 w-3.5" />
+                    {item.period}
+                  </span>
+                  {item.location && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5" />
+                      {item.location}
+                    </span>
+                  )}
+                </div>
+              </div>
 
-                <motion.div
-                  initial={false}
-                  animate={{ height: expanded[index] ? "auto" : 0, opacity: expanded[index] ? 1 : 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="overflow-hidden mt-4"
-                >
-                  <Card className="bg-card/50 backdrop-blur-sm border-primary/10">
-                    <CardContent className="p-4 text-left">
-                      <ul className="space-y-2 mb-4">
-                        {item.highlights.map((highlight, idx) => (
-                          <li key={idx} className="flex items-start text-sm text-muted-foreground">
-                            <span className="mr-2 text-primary">•</span>
-                            {highlight}
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="flex flex-wrap gap-2">
-                        {item.technologies.map((tech, idx) => (
-                          <Badge key={idx} variant="secondary" className="bg-secondary/50 text-xs">
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
+              {/* Highlights */}
+              <ul className="space-y-2.5 mb-6">
+                {item.highlights.map((highlight, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-sm md:text-[15px] leading-relaxed text-muted-foreground">
+                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary/50" />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
 
-                {!expanded[index] && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className={cn(
-                      "mt-2 text-xs text-muted-foreground flex items-center gap-1",
-                      index % 2 === 0 ? "justify-end" : "justify-start"
-                    )}
+              {/* Tech stack */}
+              <div className="flex flex-wrap gap-2 pt-4 border-t border-border/50">
+                {item.technologies.map((tech, idx) => (
+                  <Badge
+                    key={idx}
+                    variant="outline"
+                    className="text-xs font-medium bg-primary/5 border-primary/15 text-foreground/80"
                   >
-                    <span className="underline decoration-dotted underline-offset-4">View Details</span>
-                    <ChevronDown className="h-3 w-3" />
-                  </motion.div>
-                )}
+                    {tech}
+                  </Badge>
+                ))}
               </div>
             </div>
-
-            {/* Empty column for proper grid alignment */}
-            <div className={cn(
-              "hidden md:block",
-              index % 2 === 0 ? "md:order-2" : "md:order-1"
-            )} />
-
           </motion.div>
         ))}
       </div>

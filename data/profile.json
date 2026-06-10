@@ -3,106 +3,127 @@
     "name": "Girish Watwani",
     "location": "Abu Dhabi, UAE",
     "role": "AI Full Stack Engineer | LLM & Agentic Systems",
+    "summary": "Dynamic AI Full Stack Engineer and Solution Architect with 12+ years of experience building scalable, high-performance systems across banking and enterprise domains. Specializing in LLM orchestration, agentic AI system design, and RAG pipeline development using LangChain, LangGraph, OpenAI API, Azure AI Studio, and MCP (Model Context Protocol).",
     "contact": {
       "phone": "+971503214652",
       "email": "girish.watwani2008@gmail.com",
       "linkedin": "www.linkedin.com/in/girish-watwani/",
-      "github": "https://github.com/girish2408"
+      "github": "https://github.com/girish2408",
+      "website": "https://digital-profile-girish.up.railway.app/"
     }
   },
   "experience": [
     {
-      "company": "Emirates NBD / D4Insight",
-      "role": "AI Full Stack Engineer | LLM & Agentic Systems",
-      "period": "Recent",
+      "company": "D4Insight Tech & Emirates NBD",
+      "role": "AI Full Stack Developer & Solution Architect",
+      "period": "May 2024 – Present",
+      "location": "Dubai, UAE",
       "highlights": [
-        "Built Node.js microservices for wealth trading journeys using resilient agentic workflows and distributed systems patterns",
-        "Implemented gold buy/sell/redeem workflows with idempotency, retries, circuit breakers, and distributed tracing",
-        "Integrated Kafka for event-driven architecture supporting high-throughput, AI-native development patterns",
-        "Developed AI speech-to-summary pipeline using Azure AI Studio and LangChain, leveraging retrieval-augmented generation (RAG) patterns and prompt engineering for contextual accuracy",
-        "Engineered production-ready MCP (Model Context Protocol) server plugins for Claude AI, including a PII Detector tool (real-time sensitive data redaction in API payloads), an Insomnia cURL Generator with one-click export to Insomnia collections, a Caveman Compressor for payload size optimization, and an Audit & Reset tool for API session lifecycle management — enabling AI-assisted API development workflows.",
-        "Designed and showcased an internal SalaryAgent concept (agentic brokerage feature) with multi-agent LangChain architecture and an interactive HTML prototype, presented to the ENBD X innovation team as a next-generation wealth management capability leveraging large language models (LLMs) and multi-agent orchestration.",
-        "Built rights issue and DCI (Dual Currency Investment) features for structured products",
-        "Set up Playwright CI/CD pipelines for automated end-to-end testing"
+        "Built and maintained an AI Speech-to-Summary pipeline with Node.js and LangChain using modular prompt engineering and RAG patterns — advancing client meeting summaries with scalable multi-agent features",
+        "Shipped MCP server plugins for Claude AI: PII Detector (real-time redaction), Insomnia cURL Generator (one-click export), Caveman Compressor (payload optimization), and Audit & Reset (API session management)",
+        "Designed and showcased a Salary Agent concept — an agentic, salary-linked investment assistant with multi-agent LangChain architecture — prototyped and presented to the ENBD X innovation team",
+        "Designed backend-heavy microservices in Node.js and Java for wealth trading journeys across Monthly Investment Portfolio, Dual Currency Investment, and Physical Gold platforms with real-time price alerts — increasing user retention by 15%",
+        "Led design and launch of the Dual Currency Investment product, integrating complex FX payout logic and real-time market data",
+        "Architected and delivered Gold platform capabilities — purchase, sale, and redemption with blended workflows — utilizing Kafka for robust, event-driven handling",
+        "Accelerated release cycles by 30% via improved CI/CD processes with Playwright automation, enhancing reliability across web, iOS, and Android platforms",
+        "Specialized in resilient system design: retry strategies, idempotent operations, circuit breakers, and distributed tracing"
       ],
-      "technologies": ["Node.js", "TypeScript", "Kafka", "Azure AI", "LangChain", "Playwright", "Microservices", "Distributed Systems"]
+      "technologies": ["Node.js", "TypeScript", "LangChain", "MCP", "Azure AI Studio", "Kafka", "Java", "Playwright", "Microservices"]
     },
     {
-      "company": "RBC",
-      "role": "Full Stack Developer",
-      "period": "Previous",
+      "company": "Royal Bank of Canada (RBC)",
+      "role": "Lead Full Stack Developer",
+      "period": "Apr 2023 – May 2024",
+      "location": "Toronto, Canada",
       "highlights": [
-        "Developed Node.js + Angular + GraphQL advisor portal",
-        "Optimized application performance",
-        "Built scalable frontend and backend solutions"
+        "Managed design and build of the Wealth Management Advisor Portal (Node.js, Angular, GraphQL), enhancing advisor efficiency and cutting onboarding time by 25%",
+        "Optimized microservices for heavy queries, improving response times by 40%",
+        "Integrated GraphQL to streamline data fetching, vastly improving UI speed",
+        "Directed development milestones from initial design through final delivery"
       ],
-      "technologies": ["Node.js", "Angular", "GraphQL", "TypeScript"]
+      "technologies": ["Node.js", "Angular", "GraphQL", "TypeScript", "Microservices"]
     },
     {
       "company": "Accenture",
-      "role": "Developer",
-      "period": "Previous",
+      "role": "Lead Front End Developer",
+      "period": "May 2022 – Apr 2023",
+      "location": "Toronto, Canada",
       "highlights": [
-        "Worked on TD accessibility initiatives",
-        "Built Angular components",
-        "Implemented CI/CD pipelines"
+        "Improved TD Bank's app compliance, addressing 100% of accessibility issues and ensuring design consistency across the web platform",
+        "Created reusable Angular components to address development inefficiencies, boosting productivity by 20%",
+        "Streamlined development cycles by implementing CI/CD pipelines with Jenkins and Urban Code, resulting in faster releases",
+        "Optimized the existing TypeScript codebase, reducing loading times and improving application performance"
       ],
-      "technologies": ["Angular", "TypeScript", "CI/CD"]
+      "technologies": ["Angular", "TypeScript", "Accessibility (WCAG)", "Jenkins", "CI/CD"]
     },
     {
-      "company": "TCS",
-      "role": "Developer",
-      "period": "Previous",
+      "company": "Tata Consultancy Services",
+      "role": "Full Stack Developer",
+      "period": "Oct 2019 – Mar 2022",
+      "location": "Toronto, Canada",
       "highlights": [
-        "Managed OpenShift migrations",
-        "Built dashboards and monitoring tools"
+        "Migrated 10+ enterprise applications to OpenShift, improving deployment performance and infrastructure resilience",
+        "Increased user engagement by 35% engineering interactive advisor dashboards with Angular and Redux"
       ],
-      "technologies": ["OpenShift", "Kubernetes", "Dashboards"]
+      "technologies": ["Angular", "Redux", "OpenShift", "Node.js"]
     },
     {
-      "company": "Infosys",
-      "role": "Developer",
-      "period": "Previous",
+      "company": "TCS (Mumbai) & Infosys (Pune)",
+      "role": "Technical Developer · Earlier Career",
+      "period": "2012 – 2019",
+      "location": "India",
       "highlights": [
-        "Optimized retail site performance",
-        "Built automation solutions"
+        "TCS Ltd, Mumbai — Technical Developer (2015–2019)",
+        "Infosys, Pune — Developer (2012–2014)",
+        "Enterprise web applications, ASP.NET MVC, Angular, UI/UX revamp, and retail platform optimization"
       ],
-      "technologies": ["Performance Optimization", "Automation"]
+      "technologies": ["ASP.NET MVC", "Angular", "JavaScript", "SQL"]
     }
   ],
   "skills": {
-    "ai": ["LangChain", "LangGraph", "LangSmith", "OpenAI API", "RAG Pipelines", "Vector Search", "Vector DBs (Chroma/Pinecone)", "Agentic AI", "Multi-Agent Systems", "MCP (Model Context Protocol)", "Prompt Engineering", "Azure AI Studio", "Palantir Foundry", "Palantir AIP", "Generative AI", "n8n"],
-    "backend": ["Node.js", "TypeScript", "JavaScript", "Python", "NestJS", "GraphQL", "REST", "Microservices"],
+    "ai": ["LangChain", "LangGraph", "LangSmith", "OpenAI API", "Generative AI", "Prompt Engineering", "RAG (Retrieval-Augmented Generation)", "Vector Databases (ChromaDB / Pinecone)", "Agentic AI", "Multi-Agent Orchestration", "MCP (Model Context Protocol)", "n8n", "Azure AI Studio", "Palantir Foundry & AIP"],
+    "backend": ["Node.js", "TypeScript", "JavaScript", "Python", "Java", "NestJS", "GraphQL", "ASP.NET MVC", "REST & GraphQL API Design", "Microservices"],
     "frontend": ["Angular", "React", "Next.js", "TypeScript"],
-    "infrastructure": ["Docker", "Kubernetes", "OpenShift", "CI/CD"],
+    "infrastructure": ["Azure", "Kubernetes", "OpenShift", "Docker", "PCF", "Jenkins", "Railway Cloud", "CI/CD"],
     "databases": ["PostgreSQL", "MongoDB", "Firestore", "Redis"],
     "testing": ["Playwright", "Jest", "Mocha", "Cypress"],
     "messaging": ["Kafka"]
   },
-  "projects": [
+  "education": [
     {
-      "name": "Stock Insights Dashboard",
-      "description": "Real-time stock market insights and analytics dashboard",
-      "deployment": "Railway",
-      "technologies": ["Next.js", "TypeScript", "Real-time Data"]
+      "degree": "Master of Science in Artificial Intelligence",
+      "institution": "University of Texas at Austin",
+      "period": "Jan 2024 – May 2027",
+      "location": "Austin, USA",
+      "status": "In Progress"
     },
     {
-      "name": "CanopyAds.io",
-      "description": "Advertising platform solution",
-      "technologies": ["Full Stack", "Modern Web"]
-    },
-    {
-      "name": "Market Decoder",
-      "description": "AI-powered news summarizer for financial markets",
-      "technologies": ["AI", "NLP", "News Processing"]
+      "degree": "Bachelor of Science in Computer Science",
+      "institution": "WIEECT",
+      "period": "2011",
+      "location": "Mumbai, India",
+      "status": "Completed"
     }
   ],
-  "education": {
-    "degree": "MS AI",
-    "institution": "UT Austin",
-    "status": "In Progress"
-  },
   "certifications": [
+    {
+      "title": "Agentic AI",
+      "description": "Hands-on training in designing and building agentic AI systems — planning, tool use, reflection, and multi-agent collaboration patterns.",
+      "issuer": "DeepLearning.AI",
+      "year": "2025"
+    },
+    {
+      "title": "Machine Learning",
+      "description": "Graduate-level machine learning coursework covering supervised and unsupervised learning, model evaluation, and applied ML systems.",
+      "issuer": "UT Austin",
+      "year": "2024"
+    },
+    {
+      "title": "Microsoft Certified: Azure Fundamentals",
+      "description": "Foundational certification covering Azure cloud concepts, core services, security, privacy, compliance, and pricing.",
+      "issuer": "Microsoft",
+      "year": "2024"
+    },
     {
       "title": "Palantir Foundry & AIP — Scoping Use Cases for Foundry & AIP",
       "description": "Practical training on identifying and scoping enterprise AI use cases in Palantir Foundry/AIP, including stakeholder alignment frameworks and use case evaluation criteria.",
@@ -114,6 +135,12 @@
       "description": "Foundational certification covering Palantir's data management platform, AIP (Artificial Intelligence Platform), and enterprise AI deployment patterns.",
       "issuer": "Palantir Technologies",
       "year": "2025"
+    },
+    {
+      "title": "ChatGPT Prompt Engineering for Developers",
+      "description": "Best practices for prompt design, iterative refinement, summarization, inference, transformation, and building LLM-powered applications.",
+      "issuer": "DeepLearning.AI",
+      "year": "2024"
     }
   ],
   "expertise": {

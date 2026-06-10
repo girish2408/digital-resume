@@ -1,4 +1,5 @@
 import profileData from "@/data/profile.json"
+import projectsData from "@/data/projects.json"
 
 export interface KnowledgeSnippet {
   id: string
@@ -17,6 +18,14 @@ export function createKnowledgeBase(): KnowledgeSnippet[] {
     content: `Girish Watwani is an AI-Focused Full Stack Developer based in Abu Dhabi, UAE. Contact: ${profileData.personal.contact.phone}, ${profileData.personal.contact.email}. LinkedIn: ${profileData.personal.contact.linkedin}, GitHub: ${profileData.personal.contact.github}`,
     source: "personal",
     keywords: ["contact", "email", "phone", "linkedin", "github", "location", "abu dhabi"],
+  })
+
+  // Profile summary
+  snippets.push({
+    id: "summary-1",
+    content: `${profileData.personal.summary} He is currently an ${profileData.experience[0].role} at ${profileData.experience[0].company} (${profileData.experience[0].period}), holds a BS in Computer Science, and is pursuing an MS in Artificial Intelligence at UT Austin.`,
+    source: "summary",
+    keywords: ["resume", "summary", "summarize", "overview", "background", "cv", "bio", "introduction", "years", "architect", "engineer"],
   })
 
   // Experience snippets
@@ -40,7 +49,7 @@ export function createKnowledgeBase(): KnowledgeSnippet[] {
   })
 
   // Projects snippets
-  profileData.projects.forEach((project, idx) => {
+  projectsData.forEach((project, idx) => {
     snippets.push({
       id: `project-${idx}`,
       content: `Project: ${project.name}. ${project.description}. Technologies: ${project.technologies.join(", ")}.`,
@@ -62,13 +71,33 @@ export function createKnowledgeBase(): KnowledgeSnippet[] {
 
 const knowledgeBase = createKnowledgeBase()
 
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+}
+
+const STOP_WORDS = new Set([
+  "the", "a", "an", "and", "or", "of", "in", "on", "at", "to", "for", "with",
+  "is", "are", "was", "were", "be", "been", "do", "does", "did", "has", "have",
+  "what", "which", "who", "how", "when", "where", "why", "can", "could", "would",
+  "tell", "me", "about", "his", "her", "their", "your", "you", "i", "we", "it",
+  "this", "that", "these", "those", "girish", "girish's", "experience", "project",
+])
+
 function simpleKeywordScore(query: string, snippet: KnowledgeSnippet): number {
-  const queryWords = query.toLowerCase().split(/\s+/)
+  const queryWords = query
+    .toLowerCase()
+    .split(/\s+/)
+    .map(w => w.replace(/[?!.,;:'"()]/g, ""))
+    .filter(w => w.length >= 2 && !STOP_WORDS.has(w))
+
+  const keywords = Array.from(new Set(snippet.keywords)).filter(
+    k => k.length >= 3 && !STOP_WORDS.has(k)
+  )
   let score = 0
 
   queryWords.forEach(word => {
-    const keywordMatches = snippet.keywords.filter(k => k.includes(word) || word.includes(k)).length
-    const contentMatches = (snippet.content.toLowerCase().match(new RegExp(word, "g")) || []).length
+    const keywordMatches = keywords.filter(k => k.includes(word) || word.includes(k)).length
+    const contentMatches = (snippet.content.toLowerCase().match(new RegExp(escapeRegExp(word), "g")) || []).length
     score += keywordMatches * 2 + contentMatches
   })
 

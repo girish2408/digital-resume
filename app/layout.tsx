@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Inter, Space_Grotesk } from "next/font/google"
 import { Navbar } from "@/components/Navbar"
+import { Footer } from "@/components/Footer"
 import { ChatInterface } from "@/components/ChatInterface"
 import { Toaster } from "@/components/ui/toaster"
 import { Providers } from "@/components/Providers"
@@ -43,6 +44,7 @@ export default function RootLayout({
           <Providers>
             <Navbar />
             <main>{children}</main>
+            <Footer />
             <ChatInterface />
             <Toaster />
           </Providers>

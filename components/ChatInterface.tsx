@@ -58,7 +58,7 @@ export function ChatInterface() {
                         initial={{ opacity: 0, y: 20, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.95 }}
-                        className="fixed bottom-20 right-4 z-50 w-[350px] md:w-[400px] h-[500px] bg-card border rounded-xl shadow-2xl flex flex-col overflow-hidden"
+                        className="fixed bottom-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-[400px] h-[min(500px,calc(100dvh-7rem))] bg-card border rounded-xl shadow-2xl flex flex-col overflow-hidden"
                     >
                         {/* Header */}
                         <div className="p-4 border-b bg-primary text-primary-foreground flex justify-between items-center">
