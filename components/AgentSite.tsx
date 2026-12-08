@@ -7,6 +7,7 @@ import {
   Mic, Brain, Hammer, ShieldCheck, UserCheck, Rocket, ExternalLink, FileText, Github,
   Linkedin, Mail, Phone, RotateCcw, ChevronDown, Check, Terminal, GitCommitHorizontal, Download,
 } from "lucide-react"
+import { AgentNetwork } from "@/components/AgentNetwork"
 import profile from "@/data/profile.json"
 import projects from "@/data/projects.json"
 
@@ -77,7 +78,7 @@ function LiveConsole() {
   }, [run])
 
   return (
-    <div className="relative rounded-2xl border border-white/10 bg-[#0b0f18]/90 shadow-[0_0_80px_-20px_rgba(45,212,191,0.35)] backdrop-blur">
+    <div className="relative rounded-2xl bg-[#080b14]/95 shadow-[0_0_90px_-15px_rgba(167,139,250,0.45)] backdrop-blur">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
         <div className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
@@ -179,10 +180,10 @@ function Pipeline() {
               key={s.id}
               onClick={() => pick(s.id)}
               className={`group relative flex flex-col items-center rounded-xl border px-2 pb-3 pt-4 text-center transition ${
-                on ? "border-teal-300/50 bg-teal-300/[0.06]" : "border-white/10 bg-white/[0.02] hover:border-white/25"
+                on ? "border-white/30 bg-white/[0.07] shadow-[0_0_40px_-10px_rgba(167,139,250,0.7)]" : "border-white/10 bg-[#080b14]/60 backdrop-blur hover:border-white/25"
               }`}
             >
-              <span className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br ${s.color} text-[#07090f] shadow-lg`}>
+              <span className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br ${s.color} text-[#07090f] shadow-lg ${on ? "scale-110 ring-4 ring-white/10" : ""} transition`}>
                 <Icon className="h-5 w-5" />
               </span>
               <span className="mt-2 font-mono text-[10px] text-slate-500">0{i + 1}</span>
@@ -200,7 +201,7 @@ function Pipeline() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.25 }}
-          className="mt-4 rounded-xl border border-white/10 bg-[#0b0f18] p-5"
+          className="mt-4 rounded-xl border border-white/10 bg-[#080b14]/75 backdrop-blur-md p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-mono text-xs text-teal-300">stage.{stage.id}</p>
@@ -229,19 +230,26 @@ function Pipeline() {
 /* ---------- 3. tool registry ---------- */
 
 const SERVER_NAMES = ["agents", "evals", "sdlc", "llm-rag", "platform"]
+const SERVER_COLORS = [
+  { tab: "bg-violet-400/15 text-violet-200 ring-1 ring-violet-300/40", icon: "text-violet-300", dot: "text-violet-300", card: "hover:border-violet-300/40 hover:bg-violet-400/[0.06]" },
+  { tab: "bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-300/40", icon: "text-emerald-300", dot: "text-emerald-300", card: "hover:border-emerald-300/40 hover:bg-emerald-400/[0.06]" },
+  { tab: "bg-sky-400/15 text-sky-200 ring-1 ring-sky-300/40", icon: "text-sky-300", dot: "text-sky-300", card: "hover:border-sky-300/40 hover:bg-sky-400/[0.06]" },
+  { tab: "bg-fuchsia-400/15 text-fuchsia-200 ring-1 ring-fuchsia-300/40", icon: "text-fuchsia-300", dot: "text-fuchsia-300", card: "hover:border-fuchsia-300/40 hover:bg-fuchsia-400/[0.06]" },
+  { tab: "bg-amber-400/15 text-amber-200 ring-1 ring-amber-300/40", icon: "text-amber-300", dot: "text-amber-300", card: "hover:border-amber-300/40 hover:bg-amber-400/[0.06]" },
+]
 
 function ToolRegistry() {
   const [tab, setTab] = useState(0)
   const g = skillGroups[tab]
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f18]">
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#080b14]/75 backdrop-blur-md">
       <div className="flex gap-1 overflow-x-auto border-b border-white/10 p-2">
         {skillGroups.map((sg, i) => (
           <button
             key={sg.title}
             onClick={() => setTab(i)}
             className={`shrink-0 rounded-lg px-3 py-1.5 font-mono text-xs transition ${
-              i === tab ? "bg-white/10 text-white" : "text-slate-400 hover:text-white"
+              i === tab ? SERVER_COLORS[i].tab : "text-slate-400 hover:text-white"
             }`}
           >
             mcp://{SERVER_NAMES[i]}
@@ -251,7 +259,7 @@ function ToolRegistry() {
       <div className="p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-lg font-semibold text-white">{g.title}</h3>
-          <p className="font-mono text-[11px] text-emerald-300">
+          <p className={`font-mono text-[11px] ${SERVER_COLORS[tab].dot}`}>
             ● connected · {g.skills.length} tools
           </p>
         </div>
@@ -267,9 +275,9 @@ function ToolRegistry() {
               <motion.li
                 key={s}
                 variants={{ h: { opacity: 0, y: 6 }, s: { opacity: 1, y: 0 } }}
-                className="flex items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.03] px-3 py-2 text-sm text-slate-200"
+                className={`flex items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.03] px-3 py-2 text-sm text-slate-200 transition ${SERVER_COLORS[tab].card}`}
               >
-                <Check className="h-3.5 w-3.5 shrink-0 text-teal-300" />
+                <Check className={`h-3.5 w-3.5 shrink-0 ${SERVER_COLORS[tab].icon}`} />
                 {s}
               </motion.li>
             ))}
@@ -282,18 +290,20 @@ function ToolRegistry() {
 
 /* ---------- 4. career ledger ---------- */
 
+const LEDGER_DOT = ["border-emerald-300", "border-amber-300", "border-orange-300", "border-rose-300", "border-fuchsia-300", "border-violet-300"]
+
 function Ledger() {
   const [open, setOpen] = useState<number | null>(0)
   const rows = useMemo(() => experience.map((e) => ({ ...e, hash: shortHash(e.company + e.period) })), [])
   return (
-    <ol className="relative border-l border-white/10 pl-6">
+    <ol className="relative border-l border-transparent pl-6 [border-image:linear-gradient(to_bottom,#34d399,#fbbf24,#fb7185,transparent)_1]">
       {rows.map((job, i) => {
         const isOpen = open === i
         return (
           <li key={job.hash} className="relative pb-5 last:pb-0">
             <span
               className={`absolute -left-[31px] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border ${
-                i === 0 ? "border-emerald-300 bg-emerald-300/30" : "border-white/30 bg-[#07090f]"
+                i === 0 ? "border-emerald-300 bg-emerald-300/40 shadow-[0_0_14px_2px_rgba(52,211,153,0.6)]" : `${LEDGER_DOT[i % LEDGER_DOT.length]} bg-[#05060d]`
               }`}
             />
             <button onClick={() => setOpen(isOpen ? null : i)} className="w-full text-left">
@@ -352,7 +362,7 @@ const CHECKS = [
 
 function EvalReport() {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0b0f18] p-5 sm:p-6">
+    <div className="rounded-2xl border border-white/10 bg-[#080b14]/75 backdrop-blur-md p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div>
           <p className="font-mono text-xs text-slate-500">agentassay assess --subject &quot;girish-watwani&quot;</p>
@@ -395,6 +405,13 @@ function EvalReport() {
 
 /* ---------- page ---------- */
 
+const METRIC_GRAD = [
+  "from-violet-300 to-fuchsia-400",
+  "from-sky-300 to-cyan-400",
+  "from-teal-300 to-emerald-400",
+  "from-amber-200 to-orange-400",
+]
+
 const NAV = [
   ["#pipeline", "how I work"],
   ["#tools", "tools"],
@@ -402,13 +419,16 @@ const NAV = [
   ["#eval", "eval"],
 ]
 
-function Section({ id, eyebrow, title, intro, children }: {
-  id: string; eyebrow: string; title: string; intro?: string; children: React.ReactNode
+function Section({ id, eyebrow, title, intro, accent, children }: {
+  id: string; eyebrow: string; title: string; intro?: string; accent: string; children: React.ReactNode
 }) {
   return (
     <section id={id} className="scroll-mt-20 py-14 sm:py-20">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{title}</h2>
+      <div className="flex items-center gap-3">
+        <span className={`h-px w-10 bg-gradient-to-r ${accent}`} />
+        <Eyebrow>{eyebrow}</Eyebrow>
+      </div>
+      <h2 className={`mt-3 bg-gradient-to-r bg-clip-text pb-1 text-3xl font-bold tracking-tight text-transparent sm:text-4xl ${accent}`}>{title}</h2>
       {intro && <p className="mt-2 max-w-2xl text-slate-400">{intro}</p>}
       <div className="mt-8">{children}</div>
     </section>
@@ -417,16 +437,21 @@ function Section({ id, eyebrow, title, intro, children }: {
 
 export function AgentSite() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#07090f] text-slate-300 selection:bg-teal-300/30">
+    <div className="relative min-h-screen overflow-hidden bg-[#05060d] text-slate-300 selection:bg-teal-300/30">
       {/* ambient background */}
-      <div className="pointer-events-none fixed inset-0">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-teal-500/10 blur-[120px]" />
-        <div className="absolute top-[40%] -right-40 h-[420px] w-[420px] rounded-full bg-violet-600/10 blur-[120px]" />
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div className="aurora aurora-1" />
+        <div className="aurora aurora-2" />
+        <div className="aurora aurora-3" />
+        <div className="aurora aurora-4" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
       </div>
+      <AgentNetwork />
+      <div className="noise pointer-events-none fixed inset-0 z-0 opacity-[0.07] mix-blend-overlay" />
+      <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(3,4,10,0.75)_100%)]" />
 
       {/* top bar */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#07090f]/75 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#05060d]/60 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <a href="#" className="flex items-center gap-2 font-mono text-sm text-white">
             <Terminal className="h-4 w-4 text-teal-300" /> girish<span className="text-teal-300">.agents</span>
@@ -447,17 +472,17 @@ export function AgentSite() {
         </div>
       </header>
 
-      <main className="relative mx-auto max-w-6xl px-5">
+      <main className="relative z-10 mx-auto max-w-6xl px-5">
         {/* hero */}
         <section className="grid items-center gap-10 pb-10 pt-12 sm:pt-20 lg:grid-cols-[1fr_1.1fr]">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <Eyebrow>AI Lead · Abu Dhabi</Eyebrow>
-            <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">
+            <h1 className="shimmer-text mt-3 text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl">
               Girish Watwani
             </h1>
             <p className="mt-4 text-xl leading-snug text-slate-300 sm:text-2xl">
               I don&apos;t just use AI.{" "}
-              <span className="bg-gradient-to-r from-teal-200 via-sky-300 to-violet-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-teal-200 via-sky-300 to-fuchsia-300 bg-clip-text text-transparent">
                 I run a team of agents
               </span>{" "}
               and make them safe enough for a bank.
@@ -467,7 +492,7 @@ export function AgentSite() {
               guardrails, and spec-driven delivery that turns one idea into a tested, deployed product.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#pipeline" className="rounded-lg bg-teal-300 px-4 py-2.5 text-sm font-semibold text-[#07090f] hover:bg-teal-200">
+              <a href="#pipeline" className="rounded-lg bg-gradient-to-r from-teal-300 via-sky-300 to-violet-300 px-4 py-2.5 text-sm font-semibold text-[#05060d] shadow-[0_0_30px_-5px_rgba(56,189,248,0.6)] transition hover:brightness-110">
                 See how the swarm works
               </a>
               <a href="/Girish_Watwani_Resume.pdf" download className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-white hover:bg-white/5">
@@ -476,20 +501,22 @@ export function AgentSite() {
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}>
-            <LiveConsole />
+            <div className="glow-border rounded-2xl p-px">
+              <LiveConsole />
+            </div>
           </motion.div>
         </section>
 
         {/* metrics strip */}
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-r from-violet-400/30 via-sky-400/30 to-emerald-400/30 sm:grid-cols-4">
           {[
             ["3", "agent products live"],
             ["148+", "tasks in the SDLC graph I run"],
             ["22", "guardrail controls per agent"],
             ["14 yrs", "banking & enterprise"],
-          ].map(([v, l]) => (
-            <div key={l} className="bg-[#0a0d14] px-4 py-5">
-              <p className="font-mono text-2xl font-semibold text-white">{v}</p>
+          ].map(([v, l], i) => (
+            <div key={l} className="bg-[#080b14]/85 px-4 py-5 backdrop-blur">
+              <p className={`bg-gradient-to-r bg-clip-text font-mono text-3xl font-bold text-transparent ${METRIC_GRAD[i]}`}>{v}</p>
               <p className="mt-1 text-xs text-slate-500">{l}</p>
             </div>
           ))}
@@ -497,6 +524,7 @@ export function AgentSite() {
 
         <Section
           id="pipeline"
+          accent="from-violet-300 via-fuchsia-300 to-sky-300"
           eyebrow="01 · how I work with AI"
           title="One sentence in. A verified product out."
           intro="My own three-part platform. Each stage is a live product I built and use every day. Click a stage to inspect it."
@@ -506,6 +534,7 @@ export function AgentSite() {
 
         <Section
           id="tools"
+          accent="from-sky-300 via-cyan-300 to-teal-300"
           eyebrow="02 · tool registry"
           title="The skills my agents (and I) call on"
           intro="Grouped the way I'd expose them to an agent: one MCP server per capability."
@@ -515,6 +544,7 @@ export function AgentSite() {
 
         <Section
           id="ledger"
+          accent="from-amber-200 via-orange-300 to-rose-300"
           eyebrow="03 · career ledger"
           title="git log --career"
           intro="Every role is a commit. HEAD is where I am now. Tap one to expand it."
@@ -522,7 +552,7 @@ export function AgentSite() {
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <Ledger />
             <div className="space-y-6">
-              <div className="rounded-2xl border border-white/10 bg-[#0b0f18] p-5">
+              <div className="rounded-2xl border border-white/10 bg-[#080b14]/75 backdrop-blur-md p-5">
                 <p className="font-mono text-xs text-slate-500">other builds</p>
                 <ul className="mt-3 space-y-3">
                   {others.map((p) => (
@@ -539,7 +569,7 @@ export function AgentSite() {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#0b0f18] p-5">
+              <div className="rounded-2xl border border-white/10 bg-[#080b14]/75 backdrop-blur-md p-5">
                 <p className="font-mono text-xs text-slate-500">education & certs</p>
                 <ul className="mt-3 space-y-1.5 text-[13px] text-slate-300">
                   {education.map((e) => (
@@ -556,6 +586,7 @@ export function AgentSite() {
 
         <Section
           id="eval"
+          accent="from-emerald-300 via-teal-300 to-sky-300"
           eyebrow="04 · self-assessment"
           title="I ran AgentAssay on myself"
           intro="Half a joke, fully true. Every line below links back to something real on this page."
@@ -565,7 +596,7 @@ export function AgentSite() {
 
         {/* contact */}
         <section className="pb-20 pt-6">
-          <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-teal-400/10 via-transparent to-violet-500/10 p-6 sm:p-10">
+          <div className="glow-border-static rounded-2xl border border-white/10 bg-gradient-to-br from-teal-400/15 via-[#080b14]/80 to-fuchsia-500/20 p-6 backdrop-blur-md sm:p-10">
             <p className="font-mono text-sm text-teal-300">$ contact --human girish</p>
             <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">Some decisions still need a human. Let&apos;s talk.</h2>
             <div className="mt-6 flex flex-wrap gap-3">
