@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import "@fontsource-variable/inter"
+import "@fontsource-variable/jetbrains-mono"
 import "@fontsource/source-serif-4/600.css"
 import "@fontsource/source-serif-4/700.css"
 import "./globals.css"

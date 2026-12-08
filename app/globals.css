@@ -111,3 +111,8 @@ html {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 html { scroll-behavior: smooth; }
+
+/* Agent pipeline: a packet flowing between stages */
+@keyframes flow { 0% { left: 0%; opacity: 0 } 8% { opacity: 1 } 92% { opacity: 1 } 100% { left: 100%; opacity: 0 } }
+.flow-dot { animation: flow 3.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .flow-dot { animation: none; display: none; } }

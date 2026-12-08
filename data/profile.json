@@ -2,7 +2,6 @@
   "personal": {
     "name": "Girish Watwani",
     "location": "Abu Dhabi, UAE",
-    "citizenship": "Canadian Citizen",
     "role": "AI Lead · Agentic Systems · AI Evaluation & Guardrails · AI-Native SDLC",
     "summary": "AI Lead with 14 years of engineering experience across banking and large enterprises in the UAE and Canada. I design and ship agentic platforms end to end: multi-agent orchestration, agent evaluation and guardrails, and spec-driven autonomous software delivery that turns a business idea into a tested, deployed product. I built and launched an enterprise agentic SDLC portal at BEEAH Group, and I run three live products of my own (Swarm HQ, SpecLoom and AgentAssay) that plan, build and verify work with teams of AI agents under human approval, budget limits and safety checks.",
     "contact": {
@@ -16,23 +15,84 @@
   "skillGroups": [
     {
       "title": "Agentic AI & Multi-Agent Orchestration",
-      "skills": ["Multi-agent systems", "LangGraph", "CrewAI", "AutoGen", "Deep Agents", "Claude Agent SDK", "OpenAI Agents SDK", "MCP servers & connectors", "Tool use & function calling", "Human-in-the-loop approval gates", "Agent memory"]
+      "skills": [
+        "Multi-agent systems",
+        "LangGraph",
+        "CrewAI",
+        "AutoGen",
+        "Deep Agents",
+        "Claude Agent SDK",
+        "OpenAI Agents SDK",
+        "MCP servers & connectors",
+        "Tool use & function calling",
+        "Human-in-the-loop approval gates",
+        "Agent memory"
+      ]
     },
     {
       "title": "AI Evaluation, Guardrails & Governance",
-      "skills": ["Agent evals (DeepEval, promptfoo)", "LLM guardrails", "Prompt-injection defense", "OWASP Top 10 for LLM Apps", "NIST AI RMF", "Sandboxed red-teaming", "Eval-gated releases", "Audit ledgers", "Cost governance & model-tier routing"]
+      "skills": [
+        "Agent evals (DeepEval, promptfoo)",
+        "LLM guardrails",
+        "Prompt-injection defense",
+        "OWASP Top 10 for LLM Apps",
+        "NIST AI RMF",
+        "Sandboxed red-teaming",
+        "Eval-gated releases",
+        "Audit ledgers",
+        "Cost governance & model-tier routing"
+      ]
     },
     {
       "title": "AI-Native & Spec-Driven SDLC",
-      "skills": ["Spec-driven development", "Attractor task graphs", "GitHub Spec Kit", "BMAD", "Claude Code (skills, hooks, subagents)", "Cursor (rules, hooks, SDK)", "Codex", "Parallel agents in git worktrees", "Automated quality gates"]
+      "skills": [
+        "Spec-driven development",
+        "Attractor task graphs",
+        "GitHub Spec Kit",
+        "BMAD",
+        "Claude Code (skills, hooks, subagents)",
+        "Cursor (rules, hooks, SDK)",
+        "Codex",
+        "Parallel agents in git worktrees",
+        "Automated quality gates"
+      ]
     },
     {
       "title": "LLMs, RAG & Context Engineering",
-      "skills": ["Azure OpenAI", "Azure AI Foundry", "Anthropic Claude API", "OpenAI API", "RAG-as-a-Service", "Hybrid retrieval (Azure AI Search)", "pgvector / ChromaDB / Pinecone", "Prompt & context engineering", "LangChain", "LangSmith"]
+      "skills": [
+        "Azure OpenAI",
+        "Azure AI Foundry",
+        "Anthropic Claude API",
+        "OpenAI API",
+        "RAG-as-a-Service",
+        "Hybrid retrieval (Azure AI Search)",
+        "pgvector / ChromaDB / Pinecone",
+        "Prompt & context engineering",
+        "LangChain",
+        "LangSmith"
+      ]
     },
     {
       "title": "Engineering & Cloud",
-      "skills": ["Python", "TypeScript / Node.js", "NestJS", "FastAPI", "Java", "React / Next.js", "Angular", "Kafka", "PostgreSQL", "MongoDB", "Redis", "Azure landing zones", "Docker", "Kubernetes / OpenShift", "Railway", "CI/CD", "Playwright"]
+      "skills": [
+        "Python",
+        "TypeScript / Node.js",
+        "NestJS",
+        "FastAPI",
+        "Java",
+        "React / Next.js",
+        "Angular",
+        "Kafka",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Azure landing zones",
+        "Docker",
+        "Kubernetes / OpenShift",
+        "Railway",
+        "CI/CD",
+        "Playwright"
+      ]
     }
   ],
   "experience": [
@@ -47,7 +107,16 @@
         "Designed hard cost governance for agent runs: a fixed budget per project and model-tier orchestration that sends the hardest tasks to frontier models and simple work to cheaper ones",
         "Set up the shared Azure landing zone and built RAG-as-a-Service for internal teams, governed by the group's infrastructure and security guidelines"
       ],
-      "technologies": ["Agentic SDLC", "Attractor", "Cursor SDK", "Azure AI Foundry", "Azure OpenAI", "RAG", "LangGraph", "MCP"]
+      "technologies": [
+        "Agentic SDLC",
+        "Attractor",
+        "Cursor SDK",
+        "Azure AI Foundry",
+        "Azure OpenAI",
+        "RAG",
+        "LangGraph",
+        "MCP"
+      ]
     },
     {
       "company": "D4Insight Tech · Emirates NBD",
@@ -62,7 +131,16 @@
         "Built Gold purchase, sale and redemption flows on Kafka with retries, idempotency, circuit breakers and distributed tracing",
         "Cut release cycles by 30% with CI/CD and Playwright automation across web, iOS and Android"
       ],
-      "technologies": ["LangChain", "MCP", "Azure AI Studio", "Node.js", "TypeScript", "Java", "Kafka", "Playwright"]
+      "technologies": [
+        "LangChain",
+        "MCP",
+        "Azure AI Studio",
+        "Node.js",
+        "TypeScript",
+        "Java",
+        "Kafka",
+        "Playwright"
+      ]
     },
     {
       "company": "Royal Bank of Canada (RBC)",
@@ -73,7 +151,12 @@
         "Led the design and build of the Wealth Management Advisor Portal (Node.js, Angular, GraphQL), cutting advisor onboarding time by 25%",
         "Optimised microservices for heavy queries, improving response times by 40%"
       ],
-      "technologies": ["Node.js", "Angular", "GraphQL", "TypeScript"]
+      "technologies": [
+        "Node.js",
+        "Angular",
+        "GraphQL",
+        "TypeScript"
+      ]
     },
     {
       "company": "Accenture (client: TD Bank)",
@@ -84,7 +167,12 @@
         "Resolved 100% of accessibility issues on TD Bank's web platform; reusable Angular components raised team productivity by 20%",
         "Set up CI/CD pipelines with Jenkins and UrbanCode for faster releases"
       ],
-      "technologies": ["Angular", "TypeScript", "WCAG", "Jenkins"]
+      "technologies": [
+        "Angular",
+        "TypeScript",
+        "WCAG",
+        "Jenkins"
+      ]
     },
     {
       "company": "Tata Consultancy Services",
@@ -94,7 +182,12 @@
       "highlights": [
         "Migrated 10+ enterprise applications to OpenShift; advisor dashboards in Angular and Redux raised engagement by 35%"
       ],
-      "technologies": ["Angular", "Redux", "OpenShift", "Node.js"]
+      "technologies": [
+        "Angular",
+        "Redux",
+        "OpenShift",
+        "Node.js"
+      ]
     },
     {
       "company": "TCS (Mumbai) · Infosys (Pune)",
@@ -104,16 +197,14 @@
       "highlights": [
         "Enterprise web applications in ASP.NET MVC and Angular, UI revamps and retail platform optimisation"
       ],
-      "technologies": ["ASP.NET MVC", "Angular", "SQL"]
+      "technologies": [
+        "ASP.NET MVC",
+        "Angular",
+        "SQL"
+      ]
     }
   ],
   "education": [
-    {
-      "degree": "Master of Science in Artificial Intelligence",
-      "institution": "University of Texas at Austin",
-      "period": "Jan 2024 – May 2027 (in progress)",
-      "location": "Austin, USA (online)"
-    },
     {
       "degree": "Bachelor of Science in Computer Science",
       "institution": "WIEECT",
@@ -122,11 +213,30 @@
     }
   ],
   "certifications": [
-    { "title": "Agentic AI", "issuer": "DeepLearning.AI", "year": "2025" },
-    { "title": "Palantir Foundry & AIP: Scoping Use Cases", "issuer": "Palantir", "year": "2025" },
-    { "title": "Palantir Foundry & AIP for Enterprise", "issuer": "Palantir", "year": "2025" },
-    { "title": "Machine Learning (graduate coursework)", "issuer": "UT Austin", "year": "2024" },
-    { "title": "Azure Fundamentals (AZ-900)", "issuer": "Microsoft", "year": "2024" },
-    { "title": "ChatGPT Prompt Engineering for Developers", "issuer": "DeepLearning.AI", "year": "2024" }
+    {
+      "title": "Agentic AI",
+      "issuer": "DeepLearning.AI",
+      "year": "2025"
+    },
+    {
+      "title": "Palantir Foundry & AIP: Scoping Use Cases",
+      "issuer": "Palantir",
+      "year": "2025"
+    },
+    {
+      "title": "Palantir Foundry & AIP for Enterprise",
+      "issuer": "Palantir",
+      "year": "2025"
+    },
+    {
+      "title": "Azure Fundamentals (AZ-900)",
+      "issuer": "Microsoft",
+      "year": "2024"
+    },
+    {
+      "title": "ChatGPT Prompt Engineering for Developers",
+      "issuer": "DeepLearning.AI",
+      "year": "2024"
+    }
   ]
 }

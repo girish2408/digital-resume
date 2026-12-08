@@ -27,6 +27,11 @@ const config = {
   				'var(--font-serif)',
   				'serif'
   			],
+  			mono: [
+  				'JetBrains Mono Variable',
+  				'ui-monospace',
+  				'monospace'
+  			],
   			serif: [
   				'var(--font-serif)',
   				'Georgia',

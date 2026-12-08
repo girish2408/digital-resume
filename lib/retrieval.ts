@@ -23,7 +23,7 @@ export function createKnowledgeBase(): KnowledgeSnippet[] {
   // Profile summary
   snippets.push({
     id: "summary-1",
-    content: `${profileData.personal.summary} He is currently an ${profileData.experience[0].role} at ${profileData.experience[0].company} (${profileData.experience[0].period}), holds a BS in Computer Science, and is pursuing an MS in Artificial Intelligence at UT Austin.`,
+    content: `${profileData.personal.summary} He is currently an ${profileData.experience[0].role} at ${profileData.experience[0].company} (${profileData.experience[0].period}), holds a BS in Computer Science.`,
     source: "summary",
     keywords: ["resume", "summary", "summarize", "overview", "background", "cv", "bio", "introduction", "years", "architect", "engineer"],
   })
