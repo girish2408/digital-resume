@@ -39,6 +39,17 @@ const config = {
   			]
   		},
   		colors: {
+  			site: {
+  				bg: 'rgb(var(--s-bg) / <alpha-value>)',
+  				panel: 'rgb(var(--s-panel) / <alpha-value>)',
+  				line: 'rgb(var(--s-line) / <alpha-value>)',
+  				ink: 'rgb(var(--s-ink) / <alpha-value>)',
+  				body: 'rgb(var(--s-body) / <alpha-value>)',
+  				muted: 'rgb(var(--s-muted) / <alpha-value>)',
+  				dim: 'rgb(var(--s-dim) / <alpha-value>)',
+  				accent: 'rgb(var(--s-accent) / <alpha-value>)',
+  				ok: 'rgb(var(--s-ok) / <alpha-value>)',
+  			},
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',

@@ -6,10 +6,15 @@ import { useEffect, useRef } from "react"
  * Full-screen canvas: a living network of "agents" (nodes) that pass
  * glowing messages (packets) to each other. Nodes lean towards the cursor.
  */
-const COLORS = ["#a78bfa", "#38bdf8", "#2dd4bf", "#fbbf24", "#f472b6", "#34d399"]
+// Corporate blues and slate; one palette per theme.
+const PALETTE = {
+  dark: { nodes: ["#60a5fa", "#3b82f6", "#93c5fd", "#94a3b8", "#38bdf8"], packet: "#e0f2fe", linkAlpha: 0.32 },
+  light: { nodes: ["#1d4ed8", "#2563eb", "#3b82f6", "#64748b", "#0369a1"], packet: "#1d4ed8", linkAlpha: 0.22 },
+}
+const isDark = () => document.documentElement.classList.contains("dark")
 
-type Node = { x: number; y: number; vx: number; vy: number; r: number; c: string }
-type Packet = { a: number; b: number; t: number; speed: number; c: string }
+type Node = { x: number; y: number; vx: number; vy: number; r: number; ci: number }
+type Packet = { a: number; b: number; t: number; speed: number }
 
 export function AgentNetwork() {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -40,7 +45,7 @@ export function AgentNetwork() {
         vx: (Math.random() - 0.5) * 0.25,
         vy: (Math.random() - 0.5) * 0.25,
         r: Math.random() * 1.6 + 1.2,
-        c: COLORS[Math.floor(Math.random() * COLORS.length)],
+        ci: Math.floor(Math.random() * 5),
       }))
     }
 
@@ -52,12 +57,14 @@ export function AgentNetwork() {
         const d = Math.hypot(nodes[i].x - nodes[a].x, nodes[i].y - nodes[a].y)
         if (d < LINK() && d < bestD && Math.random() > 0.3) { best = i; bestD = d }
       }
-      if (best >= 0) packets.push({ a, b: best, t: 0, speed: 0.008 + Math.random() * 0.01, c: nodes[a].c })
+      if (best >= 0) packets.push({ a, b: best, t: 0, speed: 0.008 + Math.random() * 0.01 })
     }
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h)
       const L = LINK()
+      const pal = isDark() ? PALETTE.dark : PALETTE.light
+      const col = (n: Node) => pal.nodes[n.ci]
 
       for (const n of nodes) {
         if (!reduce) {
@@ -79,9 +86,9 @@ export function AgentNetwork() {
           const d = Math.hypot(a.x - b.x, a.y - b.y)
           if (d < L) {
             const g = ctx.createLinearGradient(a.x, a.y, b.x, b.y)
-            const alpha = (1 - d / L) * 0.35
-            g.addColorStop(0, a.c + Math.round(alpha * 255).toString(16).padStart(2, "0"))
-            g.addColorStop(1, b.c + Math.round(alpha * 255).toString(16).padStart(2, "0"))
+            const alpha = (1 - d / L) * pal.linkAlpha
+            g.addColorStop(0, col(a) + Math.round(alpha * 255).toString(16).padStart(2, "0"))
+            g.addColorStop(1, col(b) + Math.round(alpha * 255).toString(16).padStart(2, "0"))
             ctx.strokeStyle = g
             ctx.lineWidth = 0.7
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
@@ -92,9 +99,9 @@ export function AgentNetwork() {
       // nodes
       for (const n of nodes) {
         const near = Math.hypot(mouse.x - n.x, mouse.y - n.y) < 140
-        ctx.shadowBlur = near ? 18 : 8
-        ctx.shadowColor = n.c
-        ctx.fillStyle = n.c
+        ctx.shadowBlur = near ? 14 : 6
+        ctx.shadowColor = col(n)
+        ctx.fillStyle = col(n)
         ctx.beginPath(); ctx.arc(n.x, n.y, near ? n.r * 1.8 : n.r, 0, Math.PI * 2); ctx.fill()
       }
 
@@ -106,7 +113,7 @@ export function AgentNetwork() {
         const a = nodes[p.a], b = nodes[p.b]
         if (p.t >= 1 || !a || !b) { packets.splice(k, 1); continue }
         const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t
-        ctx.shadowBlur = 16; ctx.shadowColor = p.c; ctx.fillStyle = "#ffffff"
+        ctx.shadowBlur = 12; ctx.shadowColor = pal.packet; ctx.fillStyle = pal.packet
         ctx.beginPath(); ctx.arc(x, y, 1.8, 0, Math.PI * 2); ctx.fill()
       }
       ctx.shadowBlur = 0
@@ -132,5 +139,5 @@ export function AgentNetwork() {
     }
   }, [])
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-0 opacity-90" />
+  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-0 opacity-45 sm:opacity-60 dark:opacity-60 dark:sm:opacity-80" />
 }

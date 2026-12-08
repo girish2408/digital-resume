@@ -4,6 +4,7 @@ import "@fontsource-variable/jetbrains-mono"
 import "@fontsource/source-serif-4/600.css"
 import "@fontsource/source-serif-4/700.css"
 import "./globals.css"
+import { ThemeProvider } from "@/components/ThemeProvider"
 
 const title = "Girish Watwani | AI Lead · Agentic Systems, AI Evaluation & AI-Native SDLC"
 const description =
@@ -23,9 +24,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="font-sans antialiased">
-        <main>{children}</main>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <main>{children}</main>
+        </ThemeProvider>
       </body>
     </html>
   )
