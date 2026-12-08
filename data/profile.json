@@ -2,8 +2,8 @@
   "personal": {
     "name": "Girish Watwani",
     "location": "Abu Dhabi, UAE",
-    "role": "AI Lead · Agentic Systems · AI Evaluation & Guardrails · AI-Native SDLC",
-    "summary": "AI Lead with 14 years of engineering experience across banking and large enterprises in the UAE and Canada. I design and ship agentic platforms end to end: multi-agent orchestration, agent evaluation and guardrails, and spec-driven autonomous software delivery that turns a business idea into a tested, deployed product. I built and launched an enterprise agentic SDLC portal at BEEAH Group, and I run three live products of my own (Swarm HQ, SpecLoom and AgentAssay) that plan, build and verify work with teams of AI agents under human approval, budget limits and safety checks.",
+    "role": "AI Lead · Spec-Driven Full Stack Engineering · AI-Native SDLC · RAG & Agentic Systems",
+    "summary": "AI Lead and full stack engineer with 14 years of experience across banking and large enterprises in the UAE and Canada. I build production systems end to end (Node.js, Java and Python services, React and Angular front ends, Kafka, PostgreSQL, Azure) and now lead spec-driven, AI-native delivery: a business requirement becomes a specification, then a built, reviewed, tested and deployed product, with AI agents doing the work under human sign-off and fixed budgets. At BEEAH Group I built and launched the enterprise agentic SDLC portal, the shared Azure landing zone and RAG-as-a-Service. Before that I shipped wealth trading platforms and AI prototypes at Emirates NBD, and advisor platforms at RBC and TD Bank.",
     "contact": {
       "phone": "+971503214652",
       "email": "girish.watwani2008@gmail.com",
@@ -14,47 +14,36 @@
   },
   "skillGroups": [
     {
-      "title": "Agentic AI & Multi-Agent Orchestration",
+      "title": "Full Stack Engineering",
       "skills": [
-        "Multi-agent systems",
-        "LangGraph",
-        "CrewAI",
-        "AutoGen",
-        "Deep Agents",
-        "Claude Agent SDK",
-        "OpenAI Agents SDK",
-        "MCP servers & connectors",
-        "Tool use & function calling",
-        "Human-in-the-loop approval gates",
-        "Agent memory"
+        "TypeScript / Node.js",
+        "NestJS",
+        "Java",
+        "Python",
+        "FastAPI",
+        "React / Next.js",
+        "Angular",
+        "GraphQL",
+        "REST APIs & microservices",
+        "Kafka & event-driven design",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis"
       ]
     },
     {
-      "title": "AI Evaluation, Guardrails & Governance",
-      "skills": [
-        "Agent evals (DeepEval, promptfoo)",
-        "LLM guardrails",
-        "Prompt-injection defense",
-        "OWASP Top 10 for LLM Apps",
-        "NIST AI RMF",
-        "Sandboxed red-teaming",
-        "Eval-gated releases",
-        "Audit ledgers",
-        "Cost governance & model-tier routing"
-      ]
-    },
-    {
-      "title": "AI-Native & Spec-Driven SDLC",
+      "title": "Spec-Driven & AI-Native SDLC",
       "skills": [
         "Spec-driven development",
+        "BRD → user stories → specs",
         "Attractor task graphs",
         "GitHub Spec Kit",
         "BMAD",
-        "Claude Code (skills, hooks, subagents)",
         "Cursor (rules, hooks, SDK)",
-        "Codex",
-        "Parallel agents in git worktrees",
-        "Automated quality gates"
+        "Claude Code (skills, hooks, subagents)",
+        "Automated quality gates",
+        "Human sign-off gates",
+        "Cost governance & model-tier routing"
       ]
     },
     {
@@ -69,29 +58,36 @@
         "pgvector / ChromaDB / Pinecone",
         "Prompt & context engineering",
         "LangChain",
-        "LangSmith"
+        "MCP servers"
       ]
     },
     {
-      "title": "Engineering & Cloud",
+      "title": "Cloud, DevOps & Quality",
       "skills": [
-        "Python",
-        "TypeScript / Node.js",
-        "NestJS",
-        "FastAPI",
-        "Java",
-        "React / Next.js",
-        "Angular",
-        "Kafka",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis",
         "Azure landing zones",
         "Docker",
         "Kubernetes / OpenShift",
-        "Railway",
-        "CI/CD",
-        "Playwright"
+        "CI/CD (Jenkins, UrbanCode)",
+        "Playwright test automation",
+        "Distributed tracing",
+        "Resilience patterns (retries, idempotency, circuit breakers)",
+        "WCAG accessibility",
+        "Railway"
+      ]
+    },
+    {
+      "title": "Agentic AI, Evals & Guardrails",
+      "skills": [
+        "LangGraph",
+        "CrewAI",
+        "AutoGen",
+        "Multi-agent orchestration",
+        "Claude Agent SDK",
+        "Deep Agents",
+        "Tool use & function calling",
+        "Agent evals (DeepEval, promptfoo)",
+        "LLM guardrails & prompt-injection defense",
+        "OWASP Top 10 for LLM Apps"
       ]
     }
   ],

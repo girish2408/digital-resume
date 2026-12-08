@@ -4,16 +4,16 @@ import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
-  Mic, Brain, Hammer, ShieldCheck, UserCheck, Rocket, ExternalLink, FileText, Github,
+  MessageSquareText, FileCode2, Hammer, ShieldCheck, UserCheck, Rocket, ExternalLink, FileText, Github,
   Linkedin, Mail, Phone, RotateCcw, ChevronDown, Check, Terminal, GitCommitHorizontal, Download,
 } from "lucide-react"
-import { AgentNetwork } from "@/components/AgentNetwork"
+import { BlueprintBackground } from "@/components/BlueprintBackground"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import profile from "@/data/profile.json"
 import projects from "@/data/projects.json"
 
 const { personal, skillGroups, experience, education, certifications } = profile
-const products = Object.fromEntries(projects.map((p) => [p.id, p]))
+const labs = projects.filter((p) => p.featured)
 const others = projects.filter((p) => !p.featured)
 
 /* ---------- helpers ---------- */
@@ -37,14 +37,14 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 type Line = { t: string; kind: "cmd" | "orch" | "agent" | "gate" | "ok" | "dim" }
 
 const SCRIPT: Line[] = [
-  { kind: "cmd", t: '$ swarm run "introduce Girish to whoever is reading this"' },
-  { kind: "orch", t: "◆ orchestrator   split goal → 4 parallel tasks · budget cap $0.40" },
-  { kind: "agent", t: "◇ planner        reading 14 years across ENBD, RBC, TD, TCS, BEEAH…" },
-  { kind: "agent", t: "◇ builder        weaving spec → skills · products · ledger" },
-  { kind: "agent", t: "◇ verifier       AgentAssay: prompt-injection, PII, loop checks" },
-  { kind: "gate", t: "⏸ approval gate  publishing needs a human → approved by Girish" },
-  { kind: "ok", t: "✓ shipped        3 live products · 1 enterprise SDLC portal" },
-  { kind: "dim", t: "  scroll ↓ to see how the swarm works" },
+  { kind: "cmd", t: '$ sdlc run --from "business requirement" --to production' },
+  { kind: "orch", t: "◆ spec       requirement → BRD → user stories → markdown specs" },
+  { kind: "agent", t: "◇ build      backend · frontend · database, feature by feature" },
+  { kind: "agent", t: "◇ review     code review · smoke · scalability · latency tests" },
+  { kind: "gate", t: "⏸ sign-off   a human approves every stage · budget capped per project" },
+  { kind: "agent", t: "◇ deploy     Azure infrastructure, to the security guidelines" },
+  { kind: "ok", t: "✓ shipped    live URL · the pipeline I built and run at BEEAH Group" },
+  { kind: "dim", t: "  scroll ↓ to walk through it" },
 ]
 
 const lineColor: Record<Line["kind"], string> = {
@@ -85,7 +85,7 @@ function LiveConsole() {
           <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
           <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
           <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
-          <span className="ml-3 font-mono text-[11px] text-slate-400">swarm-hq · run #{1042 + run}</span>
+          <span className="ml-3 font-mono text-[11px] text-slate-400">agentic-sdlc · run #{1042 + run}</span>
         </div>
         <button
           onClick={() => setRun((r) => r + 1)}
@@ -95,7 +95,7 @@ function LiveConsole() {
           <RotateCcw className="h-3 w-3" /> replay
         </button>
       </div>
-      <div className="min-h-[268px] space-y-1.5 p-4 font-mono text-[11.5px] leading-relaxed sm:text-[12.5px]">
+      <div className="min-h-[280px] space-y-1.5 p-4 font-mono text-[11.5px] leading-relaxed sm:text-[12.5px]">
         <p className={lineColor.cmd}>
           {typed}
           {shown === 0 && <span className="ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 animate-pulse bg-blue-300" />}
@@ -119,35 +119,40 @@ function LiveConsole() {
 
 const STAGES = [
   {
-    id: "you", icon: Mic, label: "I say it once", sub: "voice or text", color: "from-blue-600 to-blue-800",
-    detail: "Every run starts with one sentence from me: on my phone, by voice or text. No tickets, no boilerplate. The goal and my guardrails go in; the swarm figures out the rest.",
+    id: "requirement", icon: MessageSquareText, label: "Requirement", sub: "plain words in",
+    detail: "A business owner writes the idea in plain words, or connects an existing codebase. That is all the pipeline needs to start.",
+    stack: "Web portal · existing repo intake",
   },
   {
-    id: "swarm-hq", icon: Brain, label: "Swarm HQ plans", sub: "orchestrator", color: "from-blue-600 to-blue-800",
-    detail: "An orchestrator splits the goal and dispatches specialist Claude agents in parallel on my own Mac. A safety guardian quarantines prompt-injection content; spending limits and a folder sandbox keep agents on a leash.",
+    id: "spec", icon: FileCode2, label: "Spec", sub: "BRD → stories",
+    detail: "The requirement becomes a BRD, then features, user stories and markdown specs. The specs tell the agent to ask about gaps instead of guessing, so the build starts from something a reviewer can read and sign.",
+    stack: "Attractor task graph · GitHub Spec Kit · BMAD",
   },
   {
-    id: "specloom", icon: Hammer, label: "SpecLoom builds", sub: "spec → product", color: "from-blue-600 to-blue-800",
-    detail: "Software work becomes a spec first: requirements, Given/When/Then stories, a frozen API contract. Then backend, web, mobile and infra agents build in parallel git worktrees behind 30+ automated quality gates.",
+    id: "build", icon: Hammer, label: "Build", sub: "full stack",
+    detail: "Role agents (backend and API, frontend, database) build feature by feature across a task graph of 148+ tasks, spanning business, design, application, infrastructure and security phases.",
+    stack: "Cursor rules, hooks & SDK · Claude Code · TypeScript · Azure AI Foundry",
   },
   {
-    id: "agentassay", icon: ShieldCheck, label: "AgentAssay verifies", sub: "evals + guardrails", color: "from-blue-600 to-blue-800",
-    detail: "Nothing ships on vibes. Agents are scored against 22 controls mapped to OWASP Top 10 for LLM Apps and NIST AI RMF. Any critical gap blocks release, and evals decide whether agent-written changes merge.",
+    id: "verify", icon: ShieldCheck, label: "Verify", sub: "review + tests",
+    detail: "Code review, then smoke, scalability and latency tests. Work does not move to the next stage until its gate passes.",
+    stack: "Automated quality gates · Playwright · latency testing",
   },
   {
-    id: "gate", icon: UserCheck, label: "I approve", sub: "human gate", color: "from-blue-600 to-blue-800",
-    detail: "Risky actions (pushing code, releasing, deleting, spending) pause for my approval. Routine work runs uninterrupted. Autonomy where it is safe, a human where it matters.",
+    id: "approve", icon: UserCheck, label: "Sign-off", sub: "human gate",
+    detail: "Every stage waits for a human sign-off. A fixed budget per project and model-tier routing (hard tasks to frontier models, simple work to cheaper ones) stop runaway spend.",
+    stack: "Approval gates · cost governance · model-tier orchestration",
   },
   {
-    id: "ship", icon: Rocket, label: "It ships", sub: "deployed + logged", color: "from-blue-600 to-blue-800",
-    detail: "Deployed with infrastructure as code, verified after release, and recorded in a hash-chained ledger of decisions and approvals, so every change can be traced back to who asked for it and why.",
+    id: "deploy", icon: Rocket, label: "Deploy", sub: "live URL",
+    detail: "Infrastructure is provisioned on Azure to the group's infrastructure and security guidelines, and the product goes live on a URL the business owner can open.",
+    stack: "Azure landing zone · headless cloud execution",
   },
 ] as const
 
 function Pipeline() {
-  const [active, setActive] = useState<(typeof STAGES)[number]["id"]>("swarm-hq")
+  const [active, setActive] = useState<(typeof STAGES)[number]["id"]>("spec")
   const stage = STAGES.find((s) => s.id === active)!
-  const product = products[active as string]
 
   useEffect(() => {
     // gently auto-advance until the visitor clicks
@@ -184,7 +189,7 @@ function Pipeline() {
                 on ? "border-site-accent/60 bg-site-panel shadow-[0_10px_30px_-12px_rgb(var(--s-accent)/0.45)]" : "border-site-line bg-site-panel/70 backdrop-blur hover:border-site-accent/40"
               }`}
             >
-              <span className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br ${s.color} text-white shadow-md ${on ? "scale-110 ring-4 ring-site-accent/15" : ""} transition`}>
+              <span className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-blue-800 text-white shadow-md ${on ? "scale-110 ring-4 ring-site-accent/15" : ""} transition`}>
                 <Icon className="h-5 w-5" />
               </span>
               <span className="mt-2 font-mono text-[10px] text-site-dim">0{i + 1}</span>
@@ -206,22 +211,9 @@ function Pipeline() {
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-mono text-xs text-site-accent">stage.{stage.id}</p>
-            {product?.liveUrl && (
-              <a
-                href={product.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-site-accent/40 bg-site-accent/10 px-3 py-1 text-xs font-medium text-site-accent hover:bg-site-accent/15"
-              >
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-site-ok" />
-                open live {product.name} <ExternalLink className="h-3 w-3" />
-              </a>
-            )}
           </div>
           <p className="mt-2 text-[15px] leading-relaxed text-site-body">{stage.detail}</p>
-          {product && (
-            <p className="mt-3 font-mono text-[11px] text-site-dim">stack: {product.technologies.join(" · ")}</p>
-          )}
+          <p className="mt-3 font-mono text-[11px] text-site-dim">stack: {stage.stack}</p>
         </motion.div>
       </AnimatePresence>
     </div>
@@ -230,7 +222,7 @@ function Pipeline() {
 
 /* ---------- 3. tool registry ---------- */
 
-const SERVER_NAMES = ["agents", "evals", "sdlc", "llm-rag", "platform"]
+const SERVER_NAMES = ["full-stack", "spec-sdlc", "llm-rag", "cloud-devops", "agents-evals"]
 
 function ToolRegistry() {
   const [tab, setTab] = useState(0)
@@ -246,7 +238,7 @@ function ToolRegistry() {
               i === tab ? "bg-site-accent/10 text-site-accent ring-1 ring-site-accent/40" : "text-site-muted hover:text-site-ink"
             }`}
           >
-            mcp://{SERVER_NAMES[i]}
+            {SERVER_NAMES[i]}/
           </button>
         ))}
       </div>
@@ -254,7 +246,7 @@ function ToolRegistry() {
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-lg font-semibold text-site-ink">{g.title}</h3>
           <p className="font-mono text-[11px] text-site-ok">
-            ● connected · {g.skills.length} tools
+            ● {g.skills.length} in regular use
           </p>
         </div>
         <AnimatePresence mode="wait">
@@ -289,6 +281,16 @@ function Ledger() {
   const rows = useMemo(() => experience.map((e) => ({ ...e, hash: shortHash(e.company + e.period) })), [])
   return (
     <ol className="relative border-l border-site-line pl-6">
+      <li className="relative pb-5">
+        <span className="absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full border border-dashed border-site-accent bg-site-bg" />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="font-mono text-xs text-site-dim">staged</span>
+          <span className="rounded-full border border-dashed border-site-accent/60 px-2 py-0.5 font-mono text-[10px] font-semibold text-site-accent">NEXT</span>
+        </div>
+        <p className="mt-1 text-[15px] text-site-muted">
+          <span className="font-semibold text-site-ink">Next step:</span> AI architecture and engineering leadership at larger scale
+        </p>
+      </li>
       {rows.map((job, i) => {
         const isOpen = open === i
         return (
@@ -344,12 +346,12 @@ function Ledger() {
 /* ---------- 5. eval report on the candidate ---------- */
 
 const CHECKS = [
-  ["Ships to production, not just demos", "Enterprise agentic SDLC portal live at BEEAH Group"],
-  ["Builds his own agent platform", "Swarm HQ, SpecLoom and AgentAssay, all live"],
-  ["Guardrails before autonomy", "Approval gates, sandboxes, budget caps, injection quarantine"],
-  ["Evaluates agents, not vibes", "OWASP LLM Top 10 and NIST AI RMF controls, eval-gated merges"],
-  ["Banking-grade engineering", "Emirates NBD, RBC and TD: Kafka, idempotency, circuit breakers"],
-  ["Measurable outcomes", "+15% retention, −30% release cycle, −25% onboarding time"],
+  ["Bank-grade full stack engineering", "Emirates NBD, RBC and TD Bank: Kafka, idempotency, circuit breakers, distributed tracing"],
+  ["Ships to production, not just demos", "Enterprise agentic SDLC portal, Azure landing zone and RAG-as-a-Service live at BEEAH Group"],
+  ["Spec first, code second", "Requirement → BRD → user stories → specs, with a human sign-off at every gate"],
+  ["Measurable outcomes", "+15% retention, −30% release cycle, −25% onboarding time, +40% response speed"],
+  ["Governs AI spend and risk", "Fixed budget per project, model-tier routing, infrastructure and security guidelines"],
+  ["Keeps building", "SpecLoom, AgentAssay and Swarm HQ shipped as side projects in late 2026"],
 ]
 
 function EvalReport() {
@@ -357,7 +359,7 @@ function EvalReport() {
     <div className="rounded-2xl border border-site-line bg-site-panel/85 shadow-sm backdrop-blur-md p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-site-line pb-4">
         <div>
-          <p className="font-mono text-xs text-site-dim">agentassay assess --subject &quot;girish-watwani&quot;</p>
+          <p className="font-mono text-xs text-site-dim">release-check --candidate girish-watwani --target next-role</p>
           <p className="mt-1 text-lg font-semibold text-site-ink">Readiness report</p>
         </div>
         <div className="text-right">
@@ -395,15 +397,44 @@ function EvalReport() {
   )
 }
 
+/* ---------- 6. labs ---------- */
+
+function Labs() {
+  return (
+    <div className="grid gap-4 lg:grid-cols-3">
+      {labs.map((p) => (
+        <div key={p.id} className="flex flex-col rounded-2xl border border-site-line bg-site-panel/85 p-5 shadow-sm backdrop-blur-md">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-mono text-[11px] text-site-dim">{p.since}</p>
+            {p.id === "swarm-hq" && (
+              <span className="rounded-full bg-site-accent/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-site-accent">NEWEST</span>
+            )}
+          </div>
+          <h3 className="mt-2 text-lg font-semibold text-site-ink">{p.name}</h3>
+          <p className="text-[13px] font-medium text-site-accent">{p.tagline}</p>
+          <p className="mt-2 flex-1 text-[13px] leading-relaxed text-site-muted">{p.description}</p>
+          <p className="mt-3 font-mono text-[11px] text-site-dim">{p.technologies.join(" · ")}</p>
+          {p.liveUrl && (
+            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 self-start rounded-full border border-site-accent/40 bg-site-accent/10 px-3 py-1 text-xs font-medium text-site-accent hover:bg-site-accent/15">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-site-ok" /> open live <ExternalLink className="h-3 w-3" />
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 /* ---------- page ---------- */
 
 
 
 const NAV = [
-  ["#pipeline", "how I work"],
-  ["#tools", "tools"],
+  ["#pipeline", "how I deliver"],
+  ["#tools", "stack"],
   ["#ledger", "career"],
-  ["#eval", "eval"],
+  ["#labs", "labs"],
+  ["#eval", "next step"],
 ]
 
 function Section({ id, eyebrow, title, intro, children }: {
@@ -430,16 +461,16 @@ export function AgentSite() {
         <div className="aurora aurora-1" />
         <div className="aurora aurora-2" />
         <div className="aurora aurora-3" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgb(var(--s-line)/0.35)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--s-line)/0.35)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgb(var(--s-line)/0.4)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--s-line)/0.4)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_85%)]" />
       </div>
-      <AgentNetwork />
+      <BlueprintBackground />
       <div className="pointer-events-none fixed inset-0 z-0 hidden bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(3,6,15,0.7)_100%)] dark:block" />
 
       {/* top bar */}
       <header className="sticky top-0 z-30 border-b border-site-line bg-site-bg/75 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <a href="#" className="flex items-center gap-2 font-mono text-sm font-semibold text-site-ink">
-            <Terminal className="h-4 w-4 text-site-accent" /> girish<span className="text-site-accent">.agents</span>
+            <Terminal className="h-4 w-4 text-site-accent" /> girish<span className="text-site-accent">.build</span>
           </a>
           <nav className="hidden items-center gap-6 font-mono text-xs text-site-muted md:flex">
             {NAV.map(([h, l]) => (
@@ -448,7 +479,7 @@ export function AgentSite() {
           </nav>
           <div className="flex items-center gap-2">
             <span className="hidden items-center gap-1.5 rounded-full border border-site-ok/25 bg-site-ok/10 px-2.5 py-1 font-mono text-[11px] text-site-ok sm:inline-flex">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-site-ok" /> 3 agents online
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-site-ok" /> spec → ship
             </span>
             <ThemeToggle />
             <Link href="/resume" className="inline-flex items-center gap-1.5 rounded-lg bg-site-ink px-3 py-1.5 text-xs font-semibold text-site-bg hover:opacity-90">
@@ -462,22 +493,22 @@ export function AgentSite() {
         {/* hero */}
         <section className="grid items-center gap-10 pb-10 pt-12 sm:pt-20 lg:grid-cols-[1fr_1.1fr]">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <Eyebrow>AI Lead · Abu Dhabi</Eyebrow>
+            <Eyebrow>AI Lead · Spec-Driven Full Stack · Abu Dhabi</Eyebrow>
             <h1 className="mt-3 text-5xl font-bold leading-[1.02] tracking-tight text-site-ink sm:text-7xl">
               Girish Watwani
             </h1>
             <p className="mt-4 text-xl leading-snug text-site-body sm:text-2xl">
-              I don&apos;t just use AI.{" "}
-              <span className="font-semibold text-site-accent">I run a team of agents</span>{" "}
-              and make them safe enough for a bank.
+              I turn a written requirement into{" "}
+              <span className="font-semibold text-site-accent">a shipped, tested product</span>, with
+              AI agents doing the build and bank-grade engineering holding it together.
             </p>
             <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-site-muted">
-              14 years of enterprise engineering, now spent on multi-agent orchestration, agent evaluation and
-              guardrails, and spec-driven delivery that turns one idea into a tested, deployed product.
+              14 years of full stack engineering across Emirates NBD, RBC and TD Bank. Today I lead spec-driven,
+              AI-native delivery at BEEAH Group, and I am ready for the next step.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#pipeline" className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500">
-                See how the swarm works
+                See how I deliver
               </a>
               <a href="/Girish_Watwani_Resume.pdf" download className="inline-flex items-center gap-1.5 rounded-lg border border-site-line bg-site-panel/70 px-4 py-2.5 text-sm font-medium text-site-ink hover:border-site-accent/50">
                 <Download className="h-4 w-4" /> Resume PDF
@@ -492,10 +523,10 @@ export function AgentSite() {
         {/* metrics strip */}
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-site-line bg-site-line sm:grid-cols-4">
           {[
-            ["3", "agent products live"],
+            ["14 yrs", "full stack engineering"],
             ["148+", "tasks in the SDLC graph I run"],
-            ["22", "guardrail controls per agent"],
-            ["14 yrs", "banking & enterprise"],
+            ["3 banks", "Emirates NBD · RBC · TD"],
+            ["−30%", "release cycle time at ENBD"],
           ].map(([v, l]) => (
             <div key={l} className="bg-site-panel/90 px-4 py-5 backdrop-blur">
               <p className="font-mono text-3xl font-bold text-site-accent">{v}</p>
@@ -506,18 +537,18 @@ export function AgentSite() {
 
         <Section
           id="pipeline"
-          eyebrow="01 · how I work with AI"
-          title="One sentence in. A verified product out."
-          intro="My own three-part platform. Each stage is a live product I built and use every day. Click a stage to inspect it."
+          eyebrow="01 · how I deliver"
+          title="A requirement goes in. A deployed product comes out."
+          intro="The spec-driven delivery pipeline I built and run at BEEAH Group. Click a stage to inspect it."
         >
           <Pipeline />
         </Section>
 
         <Section
           id="tools"
-          eyebrow="02 · tool registry"
-          title="The skills my agents (and I) call on"
-          intro="Grouped the way I'd expose them to an agent: one MCP server per capability."
+          eyebrow="02 · stack"
+          title="The stack I work in"
+          intro="Led by what I use at work: full stack engineering first, then spec-driven delivery, RAG, cloud and agentic AI."
         >
           <ToolRegistry />
         </Section>
@@ -564,10 +595,19 @@ export function AgentSite() {
         </Section>
 
         <Section
+          id="labs"
+          eyebrow="04 · labs"
+          title="What I build on my own time"
+          intro="Side projects from the last few weeks, where I push further on spec-driven delivery, agent evaluation and orchestration."
+        >
+          <Labs />
+        </Section>
+
+        <Section
           id="eval"
-          eyebrow="04 · self-assessment"
-          title="I ran AgentAssay on myself"
-          intro="Half a joke, fully true. Every line below links back to something real on this page."
+          eyebrow="05 · next step"
+          title="Ready for the next step"
+          intro="A release checklist, run on me. Every line points back to something real on this page."
         >
           <EvalReport />
         </Section>
@@ -598,7 +638,7 @@ export function AgentSite() {
           </div>
           <p className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-site-dim">
             <GitCommitHorizontal className="h-3.5 w-3.5" />
-            this site was specced, built and reviewed with Claude, then approved by a human · <Link href="/resume" className="underline hover:text-site-ink">plain resume</Link> · {strip(personal.contact.website)}
+            this site was specced, built and reviewed with AI, then approved by a human · <Link href="/resume" className="underline hover:text-site-ink">plain resume</Link> · {strip(personal.contact.website)}
           </p>
         </section>
       </main>

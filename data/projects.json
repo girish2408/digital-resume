@@ -1,20 +1,5 @@
 [
   {
-    "id": "swarm-hq",
-    "name": "Swarm HQ",
-    "featured": true,
-    "category": "Agent orchestration",
-    "tagline": "A personal crew of Claude agents that plans work, runs it on your own machine and shows every step",
-    "description": "A personal team of Claude agents driven by one voice or text command. An orchestrator splits the goal and runs specialist agents in parallel on the user's Mac, with approval gates for risky actions, a safety guardian that quarantines prompt-injection content, and an activity log on the web.",
-    "liveUrl": "https://swarm-hq-production.up.railway.app",
-    "technologies": ["Claude Agent SDK", "Multi-agent orchestration", "MCP connectors", "Skills & hooks", "Next.js", "Railway"],
-    "highlights": [
-      "Orchestrator-worker pattern with parallel agents and human approval gates",
-      "Prompt-injection quarantine, spending limits and a strict folder sandbox",
-      "Runs locally with no inbound ports; the web app only logs and dispatches work"
-    ]
-  },
-  {
     "id": "specloom",
     "name": "SpecLoom",
     "featured": true,
@@ -22,12 +7,21 @@
     "tagline": "Turns one idea into a specified, built, tested and deployed product",
     "description": "A spec-driven agentic delivery platform: clarify → specify → freeze the API contract → build in parallel (backend, web, mobile and infra agents in separate git worktrees) → prove with tests and security scans → ship with infrastructure as code. More than 30 automated quality gates, a hash-chained decision ledger, per-run budget caps and cheaper-model routing.",
     "liveUrl": "https://specloom-web-production.up.railway.app",
-    "technologies": ["Claude Code", "Codex", "Cursor CLI", "Git worktrees", "IaC", "SAST / DAST", "23 stacks · 14 clouds"],
+    "technologies": [
+      "Claude Code",
+      "Codex",
+      "Cursor CLI",
+      "Git worktrees",
+      "IaC",
+      "SAST / DAST",
+      "23 stacks · 14 clouds"
+    ],
     "highlights": [
       "30+ automated gates; failures route back to the task that caused them",
       "Autonomy dial: full build (~45 tasks) or quick prototype (~16 tasks)",
       "Org profile for approval chains, security standards, clouds and budgets"
-    ]
+    ],
+    "since": "Nov 2026"
   },
   {
     "id": "agentassay",
@@ -37,12 +31,44 @@
     "tagline": "See what your AI agent really does, before it goes live",
     "description": "An evaluation and guardrails platform for AI agents. A sandboxed playground shows an unguarded agent failing (hidden-instruction injection, unauthorised payments, data leaks, loops), then replays it with controls on. The assessment returns a readiness score, a release decision, a risk register, a target architecture and CI-ready tests.",
     "liveUrl": "https://web-production-7a7673f2.up.railway.app",
-    "technologies": ["DeepEval", "promptfoo", "OWASP LLM Top 10", "NIST AI RMF", "LangGraph", "CrewAI", "AutoGen"],
+    "technologies": [
+      "DeepEval",
+      "promptfoo",
+      "OWASP LLM Top 10",
+      "NIST AI RMF",
+      "LangGraph",
+      "CrewAI",
+      "AutoGen"
+    ],
     "highlights": [
       "22 controls mapped to OWASP Top 10 for LLM Apps 2025 and NIST AI RMF 1.0",
       "Deterministic scoring engine; any critical gap blocks release",
       "Eval-gated merge for agent-proposed code changes"
-    ]
+    ],
+    "since": "Nov 2026"
+  },
+  {
+    "id": "swarm-hq",
+    "name": "Swarm HQ",
+    "featured": true,
+    "category": "Agent orchestration · newest experiment",
+    "tagline": "A personal crew of Claude agents that plans work, runs it on your own machine and shows every step",
+    "description": "A personal team of Claude agents driven by one voice or text command. An orchestrator splits the goal and runs specialist agents in parallel on the user's Mac, with approval gates for risky actions, a safety guardian that quarantines prompt-injection content, and an activity log on the web.",
+    "liveUrl": "https://swarm-hq-production.up.railway.app",
+    "technologies": [
+      "Claude Agent SDK",
+      "Multi-agent orchestration",
+      "MCP connectors",
+      "Skills & hooks",
+      "Next.js",
+      "Railway"
+    ],
+    "highlights": [
+      "Orchestrator-worker pattern with parallel agents and human approval gates",
+      "Prompt-injection quarantine, spending limits and a strict folder sandbox",
+      "Runs locally with no inbound ports; the web app only logs and dispatches work"
+    ],
+    "since": "Dec 2026"
   },
   {
     "id": "lumifin-chartiq",
@@ -50,7 +76,12 @@
     "category": "AI / FinTech",
     "description": "Claude streams plain-English technical analysis of any US stock, grounded in TA-Lib pattern and indicator detection from a Python service.",
     "liveUrl": "https://chartiq-web-production.up.railway.app/chart",
-    "technologies": ["Claude API", "Next.js", "FastAPI", "TA-Lib"]
+    "technologies": [
+      "Claude API",
+      "Next.js",
+      "FastAPI",
+      "TA-Lib"
+    ]
   },
   {
     "id": "claude-mcp-plugin-suite",
@@ -58,14 +89,22 @@
     "category": "AI developer tools",
     "description": "MCP servers for Claude: real-time PII redaction, cURL and Insomnia export, payload compression for token efficiency, and API session audit and reset.",
     "githubUrl": "https://github.com/girish2408",
-    "technologies": ["MCP", "Node.js", "TypeScript"]
+    "technologies": [
+      "MCP",
+      "Node.js",
+      "TypeScript"
+    ]
   },
   {
     "id": "qiyas",
     "name": "Qiyās",
     "category": "Compliance AI",
     "description": "Compliance intelligence agent for UAE regulatory domains, built on LangGraph with pgvector retrieval and a FastAPI backend.",
-    "technologies": ["LangGraph", "Supabase pgvector", "FastAPI"]
+    "technologies": [
+      "LangGraph",
+      "Supabase pgvector",
+      "FastAPI"
+    ]
   },
   {
     "id": "canopyads",
@@ -73,6 +112,10 @@
     "category": "Ad-tech",
     "description": "Self-serve taxi-top and billboard advertising platform for the UAE with live Google Maps placement previews.",
     "liveUrl": "https://canopyads.io",
-    "technologies": ["Node.js", "PostgreSQL", "Google Maps API"]
+    "technologies": [
+      "Node.js",
+      "PostgreSQL",
+      "Google Maps API"
+    ]
   }
 ]

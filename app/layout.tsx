@@ -6,9 +6,9 @@ import "@fontsource/source-serif-4/700.css"
 import "./globals.css"
 import { ThemeProvider } from "@/components/ThemeProvider"
 
-const title = "Girish Watwani | AI Lead · Agentic Systems, AI Evaluation & AI-Native SDLC"
+const title = "Girish Watwani | AI Lead · Spec-Driven Full Stack Engineering & AI-Native SDLC"
 const description =
-  "AI Lead with 14 years in banking and enterprise. Multi-agent orchestration, agent evaluation and guardrails, spec-driven autonomous SDLC, RAG and MCP. Builder of Swarm HQ, SpecLoom and AgentAssay."
+  "AI Lead and full stack engineer with 14 years in banking and enterprise. Spec-driven, AI-native software delivery, RAG, Azure, Node.js, Java, React and Angular, plus agentic systems and evals."
 
 export const metadata: Metadata = {
   title,
