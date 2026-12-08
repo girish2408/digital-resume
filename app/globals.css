@@ -4,6 +4,8 @@
 
 @layer base {
   :root {
+    --font-inter: 'Inter Variable', Inter, system-ui, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
     /* Light mode — clean slate with violet brand accent */
     --background: 0 0% 99%;
     --foreground: 224 20% 8%;
@@ -98,3 +100,14 @@ html {
     @apply bg-background text-foreground;
   }
 }
+/* Resume print layout */
+@page {
+  size: A4;
+  margin: 12mm 13mm;
+}
+@media print {
+  html, body { background: #fff !important; }
+  a { text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+html { scroll-behavior: smooth; }

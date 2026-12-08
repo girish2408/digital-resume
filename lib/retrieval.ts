@@ -15,7 +15,7 @@ export function createKnowledgeBase(): KnowledgeSnippet[] {
   // Personal info
   snippets.push({
     id: "personal-1",
-    content: `Girish Watwani is an AI-Focused Full Stack Developer based in Abu Dhabi, UAE. Contact: ${profileData.personal.contact.phone}, ${profileData.personal.contact.email}. LinkedIn: ${profileData.personal.contact.linkedin}, GitHub: ${profileData.personal.contact.github}`,
+    content: `Girish Watwani is an AI Lead based in Abu Dhabi, UAE. Contact: ${profileData.personal.contact.phone}, ${profileData.personal.contact.email}. LinkedIn: ${profileData.personal.contact.linkedin}, GitHub: ${profileData.personal.contact.github}`,
     source: "personal",
     keywords: ["contact", "email", "phone", "linkedin", "github", "location", "abu dhabi"],
   })
@@ -39,12 +39,12 @@ export function createKnowledgeBase(): KnowledgeSnippet[] {
   })
 
   // Skills snippets
-  Object.entries(profileData.skills).forEach(([category, skills]) => {
+  profileData.skillGroups.forEach(({ title, skills }) => {
     snippets.push({
-      id: `skills-${category}`,
-      content: `Girish's ${category} skills include: ${(skills as string[]).join(", ")}.`,
-      source: `skills-${category}`,
-      keywords: [category.toLowerCase(), ...(skills as string[]).map(s => s.toLowerCase())],
+      id: `skills-${title}`,
+      content: `Girish's ${title} skills include: ${skills.join(", ")}.`,
+      source: `skills-${title}`,
+      keywords: [title.toLowerCase(), ...skills.map(s => s.toLowerCase())],
     })
   })
 
@@ -56,14 +56,6 @@ export function createKnowledgeBase(): KnowledgeSnippet[] {
       source: `projects-${project.name}`,
       keywords: [project.name.toLowerCase(), ...project.technologies.map(t => t.toLowerCase())],
     })
-  })
-
-  // Expertise snippets
-  snippets.push({
-    id: "expertise-1",
-    content: `Girish specializes in: ${profileData.expertise.domains.join(", ")}. Specializations: ${profileData.expertise.specializations.join(". ")}.`,
-    source: "expertise",
-    keywords: [...profileData.expertise.domains.map(d => d.toLowerCase()), ...profileData.expertise.specializations.join(" ").toLowerCase().split(" ")],
   })
 
   return snippets

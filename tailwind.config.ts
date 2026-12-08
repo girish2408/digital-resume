@@ -24,8 +24,13 @@ const config = {
   				'sans-serif'
   			],
   			heading: [
-  				'var(--font-space)',
-  				'sans-serif'
+  				'var(--font-serif)',
+  				'serif'
+  			],
+  			serif: [
+  				'var(--font-serif)',
+  				'Georgia',
+  				'serif'
   			]
   		},
   		colors: {

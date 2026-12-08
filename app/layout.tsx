@@ -1,54 +1,30 @@
 import type { Metadata } from "next"
-import { Inter, Space_Grotesk } from "next/font/google"
-import { Navbar } from "@/components/Navbar"
-import { Footer } from "@/components/Footer"
-import { ChatInterface } from "@/components/ChatInterface"
-import { Toaster } from "@/components/ui/toaster"
-import { Providers } from "@/components/Providers"
-import { ThemeProvider } from "@/components/ThemeProvider"
+import "@fontsource-variable/inter"
+import "@fontsource/source-serif-4/600.css"
+import "@fontsource/source-serif-4/700.css"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" })
+const title = "Girish Watwani | AI Lead · Agentic Systems, AI Evaluation & AI-Native SDLC"
+const description =
+  "AI Lead with 14 years in banking and enterprise. Multi-agent orchestration, agent evaluation and guardrails, spec-driven autonomous SDLC, RAG and MCP. Builder of Swarm HQ, SpecLoom and AgentAssay."
 
 export const metadata: Metadata = {
-  title: "Girish Watwani | AI Full Stack Engineer | LLM & Agentic Systems",
-  description: "AI Full Stack Engineer specializing in LLM orchestration, agentic systems, RAG pipelines, and scalable microservices. 12+ years in banking and enterprise domains.",
-  keywords: ["AI Developer", "AI Full Stack Engineer", "LLM Engineer", "LangChain", "RAG", "MCP", "Agentic AI", "Node.js", "NestJS", "Angular", "Generative AI", "UAE", "LangGraph", "OpenAI API", "Prompt Engineering", "Multi-Agent Systems"],
-  openGraph: {
-    title: "Girish Watwani | AI Full Stack Engineer | LLM & Agentic Systems",
-    description: "12+ years building AI-native systems. LangChain, RAG, MCP, Node.js, NestJS. Senior engineer at Emirates NBD. MSAI @ UT Austin.",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Girish Watwani | AI Full Stack Engineer | LLM & Agentic Systems",
-    description: "12+ years building AI-native systems. LangChain, RAG, MCP, Node.js, NestJS. Senior engineer at Emirates NBD. MSAI @ UT Austin.",
-  },
+  title,
+  description,
+  keywords: [
+    "AI Lead", "Agentic AI", "Multi-Agent Systems", "LangGraph", "CrewAI", "AutoGen", "MCP",
+    "AI Evaluation", "LLM Guardrails", "Agent Evals", "Spec-Driven Development", "AI-Native SDLC",
+    "Claude Code", "Azure OpenAI", "RAG", "UAE", "Canada",
+  ],
+  openGraph: { title, description, type: "profile" },
+  twitter: { card: "summary", title, description },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Providers>
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-            <ChatInterface />
-            <Toaster />
-          </Providers>
-        </ThemeProvider>
+    <html lang="en">
+      <body className="font-sans antialiased">
+        <main>{children}</main>
       </body>
     </html>
   )
