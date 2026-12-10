@@ -1,6 +1,7 @@
 import Link from "next/link"
 import profile from "@/data/profile.json"
 import projects from "@/data/projects.json"
+import triad from "@/data/triad.json"
 import { PrintButton } from "@/components/PrintButton"
 import { Download, Mail, Phone, MapPin, Linkedin, Github, Globe, ExternalLink } from "lucide-react"
 
@@ -13,7 +14,7 @@ const PDF = "/Girish_Watwani_Resume.pdf"
 const navLinks = [
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
-  { href: "#products", label: "Side Projects" },
+  { href: "#products", label: "Side Project" },
   { href: "#education", label: "Education" },
 ]
 
@@ -107,23 +108,88 @@ export default function Resume() {
           </div>
         </section>
 
+        {/* Experience */}
+        <section className="mt-7 print:mt-4">
+          <SectionTitle id="experience">Experience</SectionTitle>
+          <div className="space-y-5 print:space-y-2.5">
+            {experience.map((job) => (
+              <div key={job.company + job.period}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 break-after-avoid">
+                  <h3 className="text-[15px] font-bold text-slate-900">{job.role}</h3>
+                  <span className="text-[13px] font-medium text-slate-500">{job.period}</span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 break-after-avoid">
+                  <p className="font-semibold text-[#1d4e89]">{job.company}</p>
+                  <span className="text-[12.5px] text-slate-500">{job.location}</span>
+                </div>
+                <ul className="mt-1.5 list-disc space-y-1 print:space-y-0.5 pl-5 marker:text-[#1d4e89]">
+                  {job.highlights.map((h) => <li key={h} className="break-inside-avoid">{h}</li>)}
+                </ul>
+                <p className="mt-1 text-[12px] text-slate-500 print:hidden"><span className="font-semibold text-slate-600">Tools:</span> {job.technologies.join(" · ")}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Featured products */}
+        <section className="mt-7 print:mt-4">
+          <SectionTitle id="products">Independent AI Platform · side project, live</SectionTitle>
+          <div className="break-inside-avoid rounded-md border border-slate-200 p-3.5 print:p-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+              <h3 className="text-[15px] font-bold text-slate-900">
+                {triad.name} <span className="font-normal text-slate-500">· three-product agent platform · {triad.since}</span>
+              </h3>
+              <a href={triad.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#1d4e89] hover:underline print:text-[8.5pt]">
+                {strip(triad.liveUrl)} <ExternalLink className="h-3 w-3 print:hidden" />
+              </a>
+            </div>
+            <p className="mt-1 text-slate-700">{triad.tagline}. Built on my own time to go deeper on agent orchestration, agent evaluation and spec-driven delivery.</p>
+            <ul className="mt-1.5 list-disc space-y-0.5 pl-5 marker:text-[#1d4e89]">
+              {triad.parts.map((part) => {
+                const p = featured.find((f) => f.id === part.id)!
+                return (
+                  <li key={part.id}>
+                    <span className="font-semibold text-slate-900">{p.name}</span>: {part.role}
+                    <span className="text-slate-500 print:hidden"> ({p.technologies.slice(0, 4).join(", ")})</span>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* Other projects */}
+        <section className="mt-7 print:mt-3 break-inside-avoid">
+          <SectionTitle id="projects">Other Projects</SectionTitle>
+          <ul className="space-y-1.5 print:flex print:flex-wrap print:gap-x-4 print:space-y-0">
+            {others.map((p) => (
+              <li key={p.id}>
+                <span className="font-semibold text-slate-900">{p.name}</span>
+                <span className="text-slate-500"> ({p.category})</span><span className="print:hidden">: {p.description}</span>
+                {p.liveUrl && (
+                  <> <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="text-[#1d4e89] hover:underline">{strip(p.liveUrl)}</a></>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* Education + certifications */}
-        <section className="mt-6 print:mt-4 grid gap-6 sm:grid-cols-2 break-inside-avoid">
+        <section className="mt-6 print:mt-3 grid gap-6 print:gap-4 sm:grid-cols-2 print:grid-cols-[1fr_2.2fr] break-inside-avoid">
           <div>
             <SectionTitle id="education">Education</SectionTitle>
             <div className="space-y-2.5">
               {education.map((e) => (
                 <div key={e.degree}>
                   <p className="font-semibold text-slate-900">{e.degree}</p>
-                  <p className="text-[13px] text-slate-600">{e.institution} · {e.location}</p>
-                  <p className="text-[12.5px] text-slate-500">{e.period}</p>
+                  <p className="text-[13px] text-slate-600 print:text-[8.5pt]">{e.institution} · {e.location} · {e.period}</p>
                 </div>
               ))}
             </div>
           </div>
           <div>
             <SectionTitle id="certifications">Certifications</SectionTitle>
-            <ul className="space-y-1.5 text-[13px]">
+            <ul className="space-y-1.5 text-[13px] print:flex print:flex-wrap print:gap-x-3 print:space-y-0 print:text-[8.5pt]">
               {certifications.map((c) => (
                 <li key={c.title}>
                   <span className="font-medium text-slate-800">{c.title}</span>
@@ -133,74 +199,6 @@ export default function Resume() {
             </ul>
           </div>
         </section>
-        {/* Experience */}
-        <section className="mt-7 print:mt-0 print:break-before-page">
-          <SectionTitle id="experience">Experience</SectionTitle>
-          <div className="space-y-5 print:space-y-3">
-            {experience.map((job) => (
-              <div key={job.company + job.period} className="break-inside-avoid">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <h3 className="text-[15px] font-bold text-slate-900">{job.role}</h3>
-                  <span className="text-[13px] font-medium text-slate-500">{job.period}</span>
-                </div>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <p className="font-semibold text-[#1d4e89]">{job.company}</p>
-                  <span className="text-[12.5px] text-slate-500">{job.location}</span>
-                </div>
-                <ul className="mt-1.5 list-disc space-y-1 print:space-y-0.5 pl-5 marker:text-[#1d4e89]">
-                  {job.highlights.map((h) => <li key={h}>{h}</li>)}
-                </ul>
-                <p className="mt-1 text-[12px] text-slate-500"><span className="font-semibold text-slate-600">Tools:</span> {job.technologies.join(" · ")}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Featured products */}
-        <section className="mt-7 print:mt-5">
-          <SectionTitle id="products">Independent AI Products · side projects, live</SectionTitle>
-          <p className="mb-3 text-[13px] text-slate-600">Built on my own time in late 2026 to go deeper on spec-driven delivery, agent evaluation and orchestration.</p>
-          <div className="space-y-3">
-            {featured.map((p) => (
-              <div key={p.id} className="break-inside-avoid rounded-md border border-slate-200 p-3.5 print:p-2.5">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                  <h3 className="text-[15px] font-bold text-slate-900">
-                    {p.name} <span className="font-normal text-slate-500">· {p.category} · {p.since}</span>
-                  </h3>
-                  {p.liveUrl && (
-                    <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#1d4e89] hover:underline print:text-[8.5pt]">
-                      {strip(p.liveUrl)} <ExternalLink className="h-3 w-3 print:hidden" />
-                    </a>
-                  )}
-                </div>
-                <p className="mt-1 text-slate-700">{p.description}</p>
-                {p.highlights && (
-                  <ul className="mt-1.5 list-disc space-y-0.5 pl-5 marker:text-[#1d4e89] print:hidden">
-                    {p.highlights.map((h) => <li key={h}>{h}</li>)}
-                  </ul>
-                )}
-                <p className="mt-1.5 text-[12px] text-slate-500"><span className="font-semibold text-slate-600">Stack:</span> {p.technologies.join(" · ")}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Other projects */}
-        <section className="mt-7 break-inside-avoid">
-          <SectionTitle id="projects">Other Projects</SectionTitle>
-          <ul className="space-y-1.5">
-            {others.map((p) => (
-              <li key={p.id}>
-                <span className="font-semibold text-slate-900">{p.name}</span>
-                <span className="text-slate-500"> ({p.category})</span>: {p.description}
-                {p.liveUrl && (
-                  <> <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="text-[#1d4e89] hover:underline">{strip(p.liveUrl)}</a></>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-
       </article>
 
       <footer className="pb-10 text-center text-xs text-slate-500 print:hidden">

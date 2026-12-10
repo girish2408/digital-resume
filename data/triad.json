@@ -1,0 +1,12 @@
+{
+  "name": "Triad",
+  "since": "Dec 2026",
+  "tagline": "Your idea, run by a team of AI agents you can trust",
+  "description": "One platform made of three products I built. Swarm HQ builds a team of AI agents around an idea. AgentAssay tests each agent against the job it was built for, before it joins the team and while it works. SpecLoom steps in only when software needs building, and makes the technical agent follow a gated plan, approve, build, test and ship process.",
+  "liveUrl": "https://triad-web-production-a39d8449.up.railway.app",
+  "parts": [
+    { "id": "swarm-hq", "role": "builds the team of agents around an idea and runs them from one command" },
+    { "id": "agentassay", "role": "tests every agent before it joins the team and while it works" },
+    { "id": "specloom", "role": "used when software needs building: a gated, spec-first build process for the technical agent" }
+  ]
+}

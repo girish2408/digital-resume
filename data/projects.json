@@ -1,27 +1,26 @@
 [
   {
-    "id": "specloom",
-    "name": "SpecLoom",
+    "id": "swarm-hq",
+    "name": "Swarm HQ",
     "featured": true,
-    "category": "Spec-driven autonomous SDLC",
-    "tagline": "Turns one idea into a specified, built, tested and deployed product",
-    "description": "A spec-driven agentic delivery platform: clarify → specify → freeze the API contract → build in parallel (backend, web, mobile and infra agents in separate git worktrees) → prove with tests and security scans → ship with infrastructure as code. More than 30 automated quality gates, a hash-chained decision ledger, per-run budget caps and cheaper-model routing.",
-    "liveUrl": "https://specloom-web-production.up.railway.app",
+    "category": "Agent orchestration",
+    "tagline": "A personal crew of Claude agents that plans work, runs it on your own machine and shows every step",
+    "description": "A personal team of Claude agents driven by one voice or text command. An orchestrator splits the goal and runs specialist agents in parallel on the user's Mac, with approval gates for risky actions, a safety guardian that quarantines prompt-injection content, and an activity log on the web.",
+    "liveUrl": "https://swarm-hq-production.up.railway.app",
     "technologies": [
-      "Claude Code",
-      "Codex",
-      "Cursor CLI",
-      "Git worktrees",
-      "IaC",
-      "SAST / DAST",
-      "23 stacks · 14 clouds"
+      "Claude Agent SDK",
+      "Multi-agent orchestration",
+      "MCP connectors",
+      "Skills & hooks",
+      "Next.js",
+      "Railway"
     ],
     "highlights": [
-      "30+ automated gates; failures route back to the task that caused them",
-      "Autonomy dial: full build (~45 tasks) or quick prototype (~16 tasks)",
-      "Org profile for approval chains, security standards, clouds and budgets"
+      "Orchestrator-worker pattern with parallel agents and human approval gates",
+      "Prompt-injection quarantine, spending limits and a strict folder sandbox",
+      "Runs locally with no inbound ports; the web app only logs and dispatches work"
     ],
-    "since": "Nov 2026"
+    "since": "Dec 2026"
   },
   {
     "id": "agentassay",
@@ -48,27 +47,28 @@
     "since": "Nov 2026"
   },
   {
-    "id": "swarm-hq",
-    "name": "Swarm HQ",
+    "id": "specloom",
+    "name": "SpecLoom",
     "featured": true,
-    "category": "Agent orchestration · newest experiment",
-    "tagline": "A personal crew of Claude agents that plans work, runs it on your own machine and shows every step",
-    "description": "A personal team of Claude agents driven by one voice or text command. An orchestrator splits the goal and runs specialist agents in parallel on the user's Mac, with approval gates for risky actions, a safety guardian that quarantines prompt-injection content, and an activity log on the web.",
-    "liveUrl": "https://swarm-hq-production.up.railway.app",
+    "category": "Spec-driven autonomous SDLC",
+    "tagline": "Turns one idea into a specified, built, tested and deployed product",
+    "description": "A spec-driven agentic delivery platform: clarify → specify → freeze the API contract → build in parallel (backend, web, mobile and infra agents in separate git worktrees) → prove with tests and security scans → ship with infrastructure as code. More than 30 automated quality gates, a hash-chained decision ledger, per-run budget caps and cheaper-model routing.",
+    "liveUrl": "https://specloom-web-production.up.railway.app",
     "technologies": [
-      "Claude Agent SDK",
-      "Multi-agent orchestration",
-      "MCP connectors",
-      "Skills & hooks",
-      "Next.js",
-      "Railway"
+      "Claude Code",
+      "Codex",
+      "Cursor CLI",
+      "Git worktrees",
+      "IaC",
+      "SAST / DAST",
+      "23 stacks · 14 clouds"
     ],
     "highlights": [
-      "Orchestrator-worker pattern with parallel agents and human approval gates",
-      "Prompt-injection quarantine, spending limits and a strict folder sandbox",
-      "Runs locally with no inbound ports; the web app only logs and dispatches work"
+      "30+ automated gates; failures route back to the task that caused them",
+      "Autonomy dial: full build (~45 tasks) or quick prototype (~16 tasks)",
+      "Org profile for approval chains, security standards, clouds and budgets"
     ],
-    "since": "Dec 2026"
+    "since": "Nov 2026"
   },
   {
     "id": "lumifin-chartiq",

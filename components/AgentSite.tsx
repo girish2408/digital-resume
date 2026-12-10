@@ -11,6 +11,7 @@ import { BlueprintBackground } from "@/components/BlueprintBackground"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import profile from "@/data/profile.json"
 import projects from "@/data/projects.json"
+import triad from "@/data/triad.json"
 
 const { personal, skillGroups, experience, education, certifications } = profile
 const labs = projects.filter((p) => p.featured)
@@ -351,7 +352,7 @@ const CHECKS = [
   ["Spec first, code second", "Requirement → BRD → user stories → specs, with a human sign-off at every gate"],
   ["Measurable outcomes", "+15% retention, −30% release cycle, −25% onboarding time, +40% response speed"],
   ["Governs AI spend and risk", "Fixed budget per project, model-tier routing, infrastructure and security guidelines"],
-  ["Keeps building", "SpecLoom, AgentAssay and Swarm HQ shipped as side projects in late 2026"],
+  ["Keeps building", "Triad, a three-product agent platform (Swarm HQ, AgentAssay, SpecLoom), shipped as a side project in late 2026"],
 ]
 
 function EvalReport() {
@@ -401,15 +402,30 @@ function EvalReport() {
 
 function Labs() {
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div>
+      <div className="rounded-2xl border border-site-accent/40 bg-site-panel/90 p-6 shadow-sm backdrop-blur-md sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <h3 className="text-2xl font-bold text-site-ink">{triad.name}</h3>
+            <span className="rounded-full bg-site-accent/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-site-accent">3 PRODUCTS · 1 PLATFORM</span>
+          </div>
+          <a href={triad.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500">
+            Open Triad <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
+        <p className="mt-2 text-[15px] font-medium text-site-accent">{triad.tagline}</p>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-site-muted">{triad.description}</p>
+      </div>
+      {/* connector from the platform down to its three products */}
+      <div className="mx-auto hidden h-6 w-px bg-site-accent/40 lg:block" />
+      <div className="mx-[16.6%] hidden h-px bg-site-accent/40 lg:block" />
+      <div className="hidden grid-cols-3 lg:grid">
+        {[0, 1, 2].map((i) => <div key={i} className="mx-auto h-4 w-px bg-site-accent/40" />)}
+      </div>
+    <div className="mt-4 grid gap-4 lg:mt-0 lg:grid-cols-3">
       {labs.map((p) => (
         <div key={p.id} className="flex flex-col rounded-2xl border border-site-line bg-site-panel/85 p-5 shadow-sm backdrop-blur-md">
-          <div className="flex items-center justify-between gap-2">
-            <p className="font-mono text-[11px] text-site-dim">{p.since}</p>
-            {p.id === "swarm-hq" && (
-              <span className="rounded-full bg-site-accent/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-site-accent">NEWEST</span>
-            )}
-          </div>
+          <p className="font-mono text-[11px] text-site-dim">{triad.parts.find((x) => x.id === p.id)?.id === "specloom" ? "when software needs building" : "core"} · {p.since}</p>
           <h3 className="mt-2 text-lg font-semibold text-site-ink">{p.name}</h3>
           <p className="text-[13px] font-medium text-site-accent">{p.tagline}</p>
           <p className="mt-2 flex-1 text-[13px] leading-relaxed text-site-muted">{p.description}</p>
@@ -421,6 +437,7 @@ function Labs() {
           )}
         </div>
       ))}
+    </div>
     </div>
   )
 }
@@ -598,7 +615,7 @@ export function AgentSite() {
           id="labs"
           eyebrow="04 · labs"
           title="What I build on my own time"
-          intro="Side projects from the last few weeks, where I push further on spec-driven delivery, agent evaluation and orchestration."
+          intro="Triad is my side project from the last few weeks: one platform made of three products, each live on its own."
         >
           <Labs />
         </Section>

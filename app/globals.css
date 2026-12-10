@@ -103,7 +103,7 @@ html {
 /* Resume print layout */
 @page {
   size: A4;
-  margin: 12mm 13mm;
+  margin: 9mm 12mm;
 }
 @media print {
   html, body { background: #fff !important; }
